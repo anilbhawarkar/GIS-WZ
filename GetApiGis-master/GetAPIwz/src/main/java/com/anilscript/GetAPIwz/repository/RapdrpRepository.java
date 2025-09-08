@@ -149,6 +149,7 @@ public class RapdrpRepository {
                     obj.setSubStationName((String) row.get("sub_station_name"));
                     obj.setLatitude((String) row.get("latitude"));
                     obj.setLongitude((String) row.get("longitude"));
+                    obj.setFeederCount11Kv((String) row.get("feeder_count_11_kv"));
                     mpSubStationsList.add(obj);
                     //System.out.println("obj value = "+obj.toString());
                 }
@@ -198,6 +199,7 @@ public class RapdrpRepository {
                     fMaster.setCode_of_region(String.valueOf(row.get("code_of_region")));
                     fMaster.setType_of_feeder(String.valueOf(row.get("type_of_feeder")));
                     fMaster.setConsumer_count(String.valueOf(row.get("consumer_count")));
+//                    System.out.println(fMaster.toString());
                     feederList.add(fMaster);
                 }
             }

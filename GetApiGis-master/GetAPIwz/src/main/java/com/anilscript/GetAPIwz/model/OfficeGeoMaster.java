@@ -1,10 +1,13 @@
 package com.anilscript.GetAPIwz.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -86,15 +89,29 @@ public class OfficeGeoMaster {
     @Column(name = "construction_year")
     private String constructionYear;
 
-    @Lob
-    @Basic(fetch = FetchType.EAGER)
-    @Column(name = "building_image :: bytea", columnDefinition = "BYTEA")
-    private byte[] image;
+//    @Lob
+//    @Basic(fetch = FetchType.EAGER)
+//    @Column(name = "building_image", columnDefinition = "BYTEA")
+//    private byte[] buildingImage;
+
+
+
+    // Store only the file path or URL, not the actual image data
+    @Column(name = "building_image")
+    private String buildingImagePath;
+
 
     @Column(name = "project_number")
     private String projectNumber;
 
     @Column(name = "work_type")
     private String workType;
+
+    @OneToMany(mappedBy = "officeGeoMaster", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<CivilWorkModel> civilWorks = new ArrayList<>();
+
+//    @OneToMany(mappedBy = "officeGeoMaster", cascade = CascadeType.ALL, orphanRemoval = true)
+//    private List<CivilWorkModel> civilWorks = new ArrayList<>();
 
 }

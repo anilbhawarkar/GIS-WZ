@@ -387,4 +387,53 @@ public class FeederSurveyCountModel {
     public void setConsumer_count(String consumer_count) {
         this.consumer_count = consumer_count;
     }
+
+    @Override
+    public String toString() {
+        return "FeederSurveyCountModel{" +
+                "code_of_circle='" + code_of_circle + '\'' +
+                ", code_of_distribution_center='" + code_of_distribution_center + '\'' +
+                ", code_of_division='" + code_of_division + '\'' +
+                ", code_of_feeder='" + code_of_feeder + '\'' +
+                ", code_of_region='" + code_of_region + '\'' +
+                ", type_of_feeder='" + type_of_feeder + '\'' +
+                ", kv_11_circle_name='" + kv_11_circle_name + '\'' +
+                ", kv_11_division_name='" + kv_11_division_name + '\'' +
+                ", kv_11_33_11_ss_name='" + kv_11_33_11_ss_name + '\'' +
+                ", kv_11_feeder_name='" + kv_11_feeder_name + '\'' +
+                ", kv_11_total_no_of_dtr='" + kv_11_total_no_of_dtr + '\'' +
+                ", total_dtr_capacity_in_kva='" + total_dtr_capacity_in_kva + '\'' +
+                ", kv_11_feeder_length_in_kms_existing='" + kv_11_feeder_length_in_kms_existing + '\'' +
+                ", kv_11_feeder_length_in_kms_proposed='" + kv_11_feeder_length_in_kms_proposed + '\'' +
+                ", kv_11_p_voltage_regulations_vr='" + kv_11_p_voltage_regulations_vr + '\'' +
+                ", kv_11_line_loss_in_kw='" + kv_11_line_loss_in_kw + '\'' +
+                ", kv_11_line_loss_p='" + kv_11_line_loss_p + '\'' +
+                ", current_11_r='" + current_11_r + '\'' +
+                ", current_11_y='" + current_11_y + '\'' +
+                ", current_11_b='" + current_11_b + '\'' +
+                ", voltage_11_r='" + voltage_11_r + '\'' +
+                ", voltage_11_y='" + voltage_11_y + '\'' +
+                ", voltage_11_b='" + voltage_11_b + '\'' +
+                ", code_of_11_kv_feeder_off='" + code_of_11_kv_feeder_off + '\'' +
+                ", kv_33_circle_name='" + kv_33_circle_name + '\'' +
+                ", kv_33_division_name='" + kv_33_division_name + '\'' +
+                ", kv_33_ehv_ss_name='" + kv_33_ehv_ss_name + '\'' +
+                ", kv_33_feeder_name='" + kv_33_feeder_name + '\'' +
+                ", kv_33_feeder_length_in_kms_existing='" + kv_33_feeder_length_in_kms_existing + '\'' +
+                ", kv_33_feeder_length_in_kms_proposed='" + kv_33_feeder_length_in_kms_proposed + '\'' +
+                ", kv_33_p_voltage_regulations_vr='" + kv_33_p_voltage_regulations_vr + '\'' +
+                ", kv_33_line_loss_in_kw='" + kv_33_line_loss_in_kw + '\'' +
+                ", kv_33_line_loss_p='" + kv_33_line_loss_p + '\'' +
+                ", current_33_r='" + current_33_r + '\'' +
+                ", current_33_y='" + current_33_y + '\'' +
+                ", current_33_b='" + current_33_b + '\'' +
+                ", voltage_33_r='" + voltage_33_r + '\'' +
+                ", voltage_33_y='" + voltage_33_y + '\'' +
+                ", voltage_33_b='" + voltage_33_b + '\'' +
+                ", code_of_33_kv_feeder_off='" + code_of_33_kv_feeder_off + '\'' +
+                ", kv_11_feeder_code='" + kv_11_feeder_code + '\'' +
+                ", consumer_count='" + consumer_count + '\'' +
+                ", kv_33_feeder_code='" + kv_33_feeder_code + '\'' +
+                '}';
+    }
 }

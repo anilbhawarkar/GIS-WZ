@@ -108,22 +108,30 @@ public class PoleDataService {
         );
     }
 
-    public List<PoleData> getEmbData(RapdrpLocationModel model) {
-        List<PoleData> poleDataList = poleDataRepository.findAll();
-        System.out.println(poleDataList.size());
-        List<PoleData> filteredPoleList = new ArrayList<>();
-        for (PoleData poleData : poleDataList) {
-//            System.out.println("______");
-//            System.out.println(poleData.toString());
-//            boolean dcMatch;
-//            dcMatch = poleData.getDcCode().equals(model.code_of_distribution_center);
-//            System.out.println("dc match="+dcMatch);
-            if (poleData.getDcCode().equals(model.code_of_distribution_center))
-                filteredPoleList.add(poleData);
-        }
-        System.out.println("size of filtered list="+filteredPoleList.size());
-        return filteredPoleList;
+    public List<PoleData> getEmbData(RapdrpLocationModel model)
+    {
+        List<PoleData> poleDataList = poleDataRepository.findAllByDcCode(model.getCode_of_distribution_center());
+
+        return poleDataList;
     }
+
+//    public List<PoleData> getEmbData(RapdrpLocationModel model)
+//    {
+//        List<PoleData> poleDataList = poleDataRepository.findAll();
+//        System.out.println(poleDataList.size());
+//        List<PoleData> filteredPoleList = new ArrayList<>();
+//        for (PoleData poleData : poleDataList) {
+////            System.out.println("______");
+////            System.out.println(poleData.toString());
+////            boolean dcMatch;
+////            dcMatch = poleData.getDcCode().equals(model.code_of_distribution_center);
+////            System.out.println("dc match="+dcMatch);
+//            if (poleData.getDcCode().equals(model.code_of_distribution_center))
+//                filteredPoleList.add(poleData);
+//        }
+//        System.out.println("size of filtered list="+filteredPoleList.size());
+//        return filteredPoleList;
+//    }
 
     public void fetchAndSavePoleDataForAllFdr() {
         List<WorkDetails> filterWorkList = workDetailsController.getWorkDetailsForEmbData();

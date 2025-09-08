@@ -45,9 +45,12 @@ private CustomUserDetailsService customUserDetailsService;
     @PostMapping("/login")
     public Map<String, String> login(@RequestParam String username, @RequestParam String password) {
         authManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
-        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+//        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+//        System.out.println("user detials ###$$"+userDetails.toString());
         User user = customUserDetailsService.getUserEntityByUsername(username);
-        String token = jwtUtil.generateToken(userDetails, user.getRole(), user.getAccessLevel());
+//        System.out.println("user =="+user.toString());
+        String token = jwtUtil.generateToken(user, user.getRole(), user.getAccessLevel());
+//        String token = jwtUtil.generateToken(userDetails, user.getRole(), user.getAccessLevel());
         return Map.of("token", token);
     }
 
@@ -61,13 +64,13 @@ private CustomUserDetailsService customUserDetailsService;
 //        System.out.println(Map.of("token",token));
 //        return Map.of("token", token);
 //    }
-
-
-    public String changePassword(@RequestParam String username, @RequestParam String password)
-    {
-
-        return "";
-    }
+//
+//
+//    public String changePassword(@RequestParam String username, @RequestParam String password)
+//    {
+//
+//        return "";
+//    }
 
 }
 
