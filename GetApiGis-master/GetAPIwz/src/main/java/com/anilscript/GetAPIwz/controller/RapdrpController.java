@@ -30,6 +30,68 @@ public class RapdrpController {
         return "Logging works!";
     }
 
+//    @GetMapping("/newcircles")
+//    public List<CircleMaster> getCircleListAllNew()
+//    {
+//        return rapdrpService.getCircleListAllNew();
+//    }
+
+    //    @GetMapping("/newdivisions")
+//    public List<DivisionMaster> getDivisionListAllNew()
+//    {
+//        return rapdrpService.getDivisionListAllNew();
+//    }
+
+
+    //    @GetMapping("/dcs")
+//    public List<DistributionCenterMaster> getDistributionCenterList() { return rapdrpService.getDistributionCenterList();}
+//
+//    @GetMapping("/newdc")
+//    public List<DistributionCenterMaster> getDcList(@RequestParam("division") String division)
+//    {
+//        System.out.println("In getDCList API"+"division from user-"+division);
+//        return rapdrpService.getDcList(division);
+//    }
+
+    //simple way to write any function
+    /*
+    @GetMapping("/circles")
+    public ResponseEntity<List<CircleMaster>> getCircleList(@RequestParam String regionCode)
+    {
+        final String methodName = "getCircleList() :";
+        logger.info(methodName + "called for division code :" + regionCode);
+
+        //Validate input
+        if(regionCode == null | regionCode.trim().isEmpty())
+        {
+            logger.warn(methodName + "Invalid region code provided");
+            return ResponseEntity.badRequest().build();
+        }
+
+        try{
+            // Log request
+            logger.info(methodName + "fetching circles for region code: "+regionCode);
+
+            // call service layer
+            List<CircleMaster> circleList = rapdrpService.getCircleList(regionCode);
+
+            //handle empty result
+            if (circleList == null | circleList.isEmpty())
+            {
+                logger.info(methodName + "No circles found for region code:"+regionCode);
+                return ResponseEntity.notFound().build();//404 not found
+            }
+
+            // return data with 200 ok
+            return ResponseEntity.ok(circleList);
+        }
+        catch (Exception ex)
+        {
+            logger.error(methodName + "Error occurred while fetching circles", ex);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+*/
     @GetMapping("/circles")
     public ResponseEntity<List<CircleMaster>> getCircleList(@RequestParam String regionCode)
     {
@@ -46,7 +108,6 @@ public class RapdrpController {
 
         List<CircleMaster> circleList = rapdrpService.getCircleList(regionCode);
 
-        // checking for circle list is not empty
         if(circleList == null || circleList.isEmpty())
         {
             throw new ResourceNotFoundException("No circle found for region code: "+ regionCode);
@@ -70,7 +131,6 @@ public class RapdrpController {
         logger.info(methodName+" Fetching divisions for circle code: "+circleCode);
 
         List<DivisionMaster> divisionList = rapdrpService.getDivisionList(circleCode);
-
         if (divisionList == null || divisionList.isEmpty())
         {
             throw new ResourceNotFoundException("No Division found for circle code:"+ circleCode);
@@ -399,66 +459,3 @@ public class RapdrpController {
     }
 }
 
-
-//    @GetMapping("/newcircles")
-//    public List<CircleMaster> getCircleListAllNew()
-//    {
-//        return rapdrpService.getCircleListAllNew();
-//    }
-
-//    @GetMapping("/newdivisions")
-//    public List<DivisionMaster> getDivisionListAllNew()
-//    {
-//        return rapdrpService.getDivisionListAllNew();
-//    }
-
-
-//    @GetMapping("/dcs")
-//    public List<DistributionCenterMaster> getDistributionCenterList() { return rapdrpService.getDistributionCenterList();}
-//
-//    @GetMapping("/newdc")
-//    public List<DistributionCenterMaster> getDcList(@RequestParam("division") String division)
-//    {
-//        System.out.println("In getDCList API"+"division from user-"+division);
-//        return rapdrpService.getDcList(division);
-//    }
-
-//simple way to write any function
-    /*
-    @GetMapping("/circles")
-    public ResponseEntity<List<CircleMaster>> getCircleList(@RequestParam String regionCode)
-    {
-        final String methodName = "getCircleList() :";
-        logger.info(methodName + "called for division code :" + regionCode);
-
-        //Validate input
-        if(regionCode == null | regionCode.trim().isEmpty())
-        {
-            logger.warn(methodName + "Invalid region code provided");
-            return ResponseEntity.badRequest().build();
-        }
-
-        try{
-            // Log request
-            logger.info(methodName + "fetching circles for region code: "+regionCode);
-
-            // call service layer
-            List<CircleMaster> circleList = rapdrpService.getCircleList(regionCode);
-
-            //handle empty result
-            if (circleList == null | circleList.isEmpty())
-            {
-                logger.info(methodName + "No circles found for region code:"+regionCode);
-                return ResponseEntity.notFound().build();//404 not found
-            }
-
-            // return data with 200 ok
-            return ResponseEntity.ok(circleList);
-        }
-        catch (Exception ex)
-        {
-            logger.error(methodName + "Error occurred while fetching circles", ex);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
-    }
-*/

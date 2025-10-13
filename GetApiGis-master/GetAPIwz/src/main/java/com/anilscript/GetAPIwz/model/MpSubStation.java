@@ -1,7 +1,6 @@
 package com.anilscript.GetAPIwz.model;
 
 import jakarta.persistence.*;
-import jakarta.persistence.criteria.CriteriaBuilder;
 import lombok.*;
 import org.springframework.stereotype.Component;
 
@@ -48,8 +47,5 @@ public class MpSubStation {
 
     @Column(name = "longitude")
     private String longitude;
-
-    @Column(name = "feeder_count_11_kv")
-    private String feederCount11Kv;
 
 }

@@ -248,27 +248,22 @@ public class WorkDetailsService {
 //    }
 
     public List<WorkDetails> getWorkDetailsForEmbData() {
-        List<WorkDetails> workDetailsList = workDetailsRepository.findByWorkStatus();
-        return workDetailsList;
+        List<WorkDetails> workDetailsList = workDetailsRepository.findAll();
+        List<WorkDetails> filterWorkDetails = new ArrayList<>();
+
+        for (WorkDetails workDetail : workDetailsList) {
+            String workStatus = workDetail.getWorkStatus();
+
+            if (workStatus.isEmpty()) {
+                filterWorkDetails.add(workDetail);
+            }
+        }
+
+        System.out.println("workDetailsList size = " + workDetailsList.size());
+        System.out.println("filterWorkDetails size = " + filterWorkDetails.size());
+
+        return filterWorkDetails;
     }
-//
-//    public List<WorkDetails> getWorkDetailsForEmbData() {
-//        List<WorkDetails> workDetailsList = workDetailsRepository.findAll();
-//        List<WorkDetails> filterWorkDetails = new ArrayList<>();
-//
-//        for (WorkDetails workDetail : workDetailsList) {
-//            String workStatus = workDetail.getWorkStatus();
-//
-//            if (workStatus.isEmpty()) {
-//                filterWorkDetails.add(workDetail);
-//            }
-//        }
-//
-//        System.out.println("workDetailsList size = " + workDetailsList.size());
-//        System.out.println("filterWorkDetails size = " + filterWorkDetails.size());
-//
-//        return filterWorkDetails;
-//    }
 
 }
 

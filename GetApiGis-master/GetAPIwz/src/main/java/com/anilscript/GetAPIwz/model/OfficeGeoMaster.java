@@ -1,13 +1,10 @@
 package com.anilscript.GetAPIwz.model;
 
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -106,12 +103,5 @@ public class OfficeGeoMaster {
 
     @Column(name = "work_type")
     private String workType;
-
-    @OneToMany(mappedBy = "officeGeoMaster", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
-    private List<CivilWorkModel> civilWorks = new ArrayList<>();
-
-//    @OneToMany(mappedBy = "officeGeoMaster", cascade = CascadeType.ALL, orphanRemoval = true)
-//    private List<CivilWorkModel> civilWorks = new ArrayList<>();
 
 }
