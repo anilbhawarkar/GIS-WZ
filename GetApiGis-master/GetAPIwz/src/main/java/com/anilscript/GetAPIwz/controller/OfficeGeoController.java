@@ -50,27 +50,10 @@ public class OfficeGeoController {
         return ResponseEntity.ok(officeList);
     }
 
-    @GetMapping("/circle")
-    public ResponseEntity<List<OfficeGeoMaster>> getOfficeByCircle(@RequestParam String circle)
-    {
-        final String methodName = "getOfficeByCircle()";
-        logger.info(methodName + "called for circle: "+circle);
 
-        //input valiation
-        if(circle == null || circle.trim().isEmpty())
-        {
-            throw new InvalidInputException("circle can not be empty");
-        }
 
-        List<OfficeGeoMaster> officeList = officeGeoService.getOfficeByCircleCode(circle);
-        System.out.println("list size"+officeList.size());
 
-        if(officeList == null || officeList.isEmpty())
-        {
-            throw new ResourceNotFoundException("No Offices found for the circle :"+circle);
-        }
-        return ResponseEntity.ok(officeList);
-    }
+
     // GET office by ID
     @GetMapping("/{id}")
     public ResponseEntity<OfficeGeoMaster> getOfficeById(@PathVariable Long id)
@@ -199,4 +182,32 @@ public ResponseEntity<OfficeGeoMaster> createOfficeWithImage(
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @GetMapping("/circle/{circleCode}")
+    public ResponseEntity<List<OfficeGeoMaster>> getOfficesByCircleCode(@PathVariable String circleCode) {
+        List<OfficeGeoMaster> offices = officeGeoService.getOfficeByCircleCode(circleCode);
+        return ResponseEntity.ok(offices);
+    }
+
+        //    @GetMapping("/circle")
+//    public ResponseEntity<List<OfficeGeoMaster>> getOfficeByCircle(@RequestParam String circleCode)
+//    {
+//        final String methodName = "getOfficeByCircle()";
+//        logger.info(methodName + "called for circle: "+circleCode);
+//
+//        //input valiation
+//        if(circleCode == null || circleCode.trim().isEmpty())
+//        {
+//            throw new InvalidInputException("circle can not be empty");
+//        }
+//
+//        List<OfficeGeoMaster> officeList = officeGeoService.getOfficeByCircleCode(circleCode);
+//        System.out.println("list size"+officeList.size());
+//
+//        if(officeList == null || officeList.isEmpty())
+//        {
+//            throw new ResourceNotFoundException("No Offices found for the circle :"+circleCode);
+//        }
+//        return ResponseEntity.ok(officeList);
+//    }
 }

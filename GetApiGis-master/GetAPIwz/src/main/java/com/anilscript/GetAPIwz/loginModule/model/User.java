@@ -3,6 +3,8 @@ package com.anilscript.GetAPIwz.loginModule.model;
 import com.anilscript.GetAPIwz.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
@@ -10,6 +12,8 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "user_master", schema = "auth")
 @Data
+@Getter
+@Setter
 public class User {
 
     @Id

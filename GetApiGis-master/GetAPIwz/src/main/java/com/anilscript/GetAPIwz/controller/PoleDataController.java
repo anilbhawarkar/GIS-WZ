@@ -30,7 +30,7 @@ public class PoleDataController {
     }
 
 // ADMIN LEVEL API
-    @PostMapping("/-fetchEmbDataForAllFdr")
+    @GetMapping("/fetchEmbDataForAllFdr")
     public String fetchAndSaveDataForAllFdr() // String fdr_id, String username ,String password
     {
 
