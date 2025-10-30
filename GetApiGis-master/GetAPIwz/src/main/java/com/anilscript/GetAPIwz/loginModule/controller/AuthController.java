@@ -32,22 +32,27 @@ public class AuthController {
 
     @Autowired
     LocationDeatilsFromLocationModelRepository locationDeatilsFromLocationModelRepository;
+
     @PostMapping("/register")
     public String register(@RequestBody User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         userRepository.save(user);
         return "User registered successfully";
     }
+
+
 //new
 @Autowired
 private CustomUserDetailsService customUserDetailsService;
 
     @PostMapping("/login")
     public Map<String, String> login(@RequestParam String username, @RequestParam String password) {
+        System.out.println("User Name = "+ username);
+        System.out.println("Password = "+password);
         authManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
-        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+//        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
         User user = customUserDetailsService.getUserEntityByUsername(username);
-        String token = jwtUtil.generateToken(userDetails, user.getRole(), user.getAccessLevel());
+        String token = jwtUtil.generateToken(user, user.getRole(), user.getAccessLevel());
         return Map.of("token", token);
     }
 

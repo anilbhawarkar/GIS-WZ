@@ -50,13 +50,4 @@ public class PoleDataController {
         return poleDataService.getEmbDataFromDc(model);
     }
 
-//    @PostMapping("/getembdatadc")
-//    public List<PoleData> getEmbDataDc(@RequestBody RapdrpLocationModel model){
-//
-//        return poleDataService.getEmbDataDc(model);
-//    }
-//    @GetMapping("/all")
-//    public List<PoleData> getAllData() {
-//        return poleDataService.getAllPoleData();
-//    }
 }

@@ -1,6 +1,7 @@
 package com.anilscript.GetAPIwz.controller;
 import com.anilscript.GetAPIwz.exception.InvalidInputException;
 import com.anilscript.GetAPIwz.exception.ResourceNotFoundException;
+import com.anilscript.GetAPIwz.loginModule.repository.UserRepository;
 import com.anilscript.GetAPIwz.model.*;
 import com.anilscript.GetAPIwz.service.RapdrpService;
 import org.slf4j.Logger;
@@ -9,7 +10,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -20,15 +20,10 @@ public class RapdrpController {
     @Autowired
     RapdrpService rapdrpService;
 
-    private static final Logger logger = LoggerFactory.getLogger(RapdrpController.class);
+    @Autowired
+    UserRepository userRepository;
 
-    @GetMapping("/test")
-    public String testLogging() {
-        logger.info("INFO log");
-        logger.debug("DEBUG log");
-        logger.error("ERROR log");
-        return "Logging works!";
-    }
+    private static final Logger logger = LoggerFactory.getLogger(RapdrpController.class);
 
     @GetMapping("/circles")
     public ResponseEntity<List<CircleMaster>> getCircleList(@RequestParam String regionCode)
@@ -230,6 +225,8 @@ public class RapdrpController {
 //        return "message: Estimate Number updated successfully"
     }
 
+
+
     @GetMapping("/getpoledata")
     public UpdateEstimateModel getPoleData(@RequestBody UpdateEstimateModel model)
     {
@@ -241,6 +238,29 @@ public class RapdrpController {
     {
         System.out.println("Estimate Number = "+estimateno);
         return rapdrpService.getDataFromEstimateNo(estimateno);
+    }
+
+    @GetMapping("/getdataestimateandcircle")
+    public List<SupportStructureModel> GetDataFromCircleCodeAndEstimateNumber(@RequestParam String estimateno,
+                                                                               @RequestParam String circleId)
+    {
+
+        List<SupportStructureModel> data = rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
+
+        if (data == null || data.isEmpty())
+        {
+            throw new ResourceNotFoundException("No Records found for given Estimate Number: "+estimateno);
+        }
+        return data;
+//        return rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
+    }
+
+    @GetMapping("/getestimatenolist")
+    public List<String> getEstimatenoList(@RequestParam String circleId)
+    {
+        List<String> estimatenoList = rapdrpService.getEstimateNoList(circleId);
+        System.out.println(estimatenoList.size());
+        return estimatenoList;
     }
 
     @PostMapping("/getfeedercountdashboard_33kv")
@@ -283,36 +303,19 @@ public class RapdrpController {
         return rapdrpService.getSS_CapacityPTRList(code_of_feeder);
     }
 
-//    @GetMapping("/hierarchy")
-//    public List<LocationMaster> gethierarchy(@RequestParam String locationCode)
-//    {
-//        final String methodName ="gethirarchy()";
-//        logger.info("{} called for the distribution code : {}", methodName,locationCode);
-//
-//        if(locationCode == null || locationCode.trim().isEmpty())
-//        {
-//            throw new InvalidInputException("Location code can not be null or empty");
-//        }
-//
-//        List<LocationMaster> data = rapdrpService.getLocationMaster(locationCode);
-//
-//        if(data == null)
-//        {
-//            throw new ResourceNotFoundException("Location data not found for code ="+locationCode);
-//        }
-//        return data;
-//    }
 
     @GetMapping("/hierarchy")
     public LocationMaster gethierarchy(@RequestParam String loginCode)
     {
         final String methodName ="gethirarchy()";
-        logger.info("{} called for the distribution code : {}", methodName,loginCode);
+        logger.info("{} called for the Location code : {}", methodName,loginCode);
 
         if(loginCode == null || loginCode.trim().isEmpty())
         {
             throw new InvalidInputException("Location code can not be null or empty");
         }
+
+        System.out.println("login code"+loginCode);
 
         LocationMaster data = rapdrpService.getLocationMaster(loginCode);
 
@@ -323,26 +326,6 @@ public class RapdrpController {
         return data;
     }
 
-
-//    @GetMapping("/hierarchy")
-//    public LocationMaster gethierarchy(@RequestParam String distributionCenterCode)
-//    {
-//        final String methodName ="gethirarchy()";
-//        logger.info("{} called for the distribution code : {}", methodName,distributionCenterCode);
-//
-//        if(distributionCenterCode == null || distributionCenterCode.trim().isEmpty())
-//        {
-//            throw new InvalidInputException("Distribution centre code can not be null or empty");
-//        }
-//
-//        LocationMaster data = rapdrpService.getLocationMaster(distributionCenterCode);
-//
-//        if(data == null)
-//        {
-//            throw new ResourceNotFoundException("Location data not found for distribution code ="+distributionCenterCode);
-//        }
-//        return data;
-//    }
 
     @GetMapping("/dtrList")
     public List<Map<String, Object>> getDtrList(@RequestParam String feeder_code)
@@ -397,68 +380,36 @@ public class RapdrpController {
         }
         return rapdrpService.getLTkvLineMapview(model);
     }
+
+
+    @GetMapping("/report/getdataestimateandcircle")
+    public List<SupportStructureModel> GetDataEstimateNumber(@RequestParam String estimateno,
+                                                                              @RequestParam String circleId)
+    {
+
+        List<SupportStructureModel> data = rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
+
+        if (data == null || data.isEmpty())
+        {
+            throw new ResourceNotFoundException("No Records found for given Estimate Number: "+estimateno);
+        }
+        return data;
+//        return rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
+    }
+
+    @GetMapping("/report/getdataestimate")
+    public List<SupportStructureModel> GetDataEstimateNumber(@RequestParam String estimateno)
+    {
+
+        List<SupportStructureModel> data = rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno);
+
+        if (data == null || data.isEmpty())
+        {
+            throw new ResourceNotFoundException("No Records found for given Estimate Number: "+estimateno);
+        }
+        return data;
+//        return rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
+    }
+
 }
 
-
-//    @GetMapping("/newcircles")
-//    public List<CircleMaster> getCircleListAllNew()
-//    {
-//        return rapdrpService.getCircleListAllNew();
-//    }
-
-//    @GetMapping("/newdivisions")
-//    public List<DivisionMaster> getDivisionListAllNew()
-//    {
-//        return rapdrpService.getDivisionListAllNew();
-//    }
-
-
-//    @GetMapping("/dcs")
-//    public List<DistributionCenterMaster> getDistributionCenterList() { return rapdrpService.getDistributionCenterList();}
-//
-//    @GetMapping("/newdc")
-//    public List<DistributionCenterMaster> getDcList(@RequestParam("division") String division)
-//    {
-//        System.out.println("In getDCList API"+"division from user-"+division);
-//        return rapdrpService.getDcList(division);
-//    }
-
-//simple way to write any function
-    /*
-    @GetMapping("/circles")
-    public ResponseEntity<List<CircleMaster>> getCircleList(@RequestParam String regionCode)
-    {
-        final String methodName = "getCircleList() :";
-        logger.info(methodName + "called for division code :" + regionCode);
-
-        //Validate input
-        if(regionCode == null | regionCode.trim().isEmpty())
-        {
-            logger.warn(methodName + "Invalid region code provided");
-            return ResponseEntity.badRequest().build();
-        }
-
-        try{
-            // Log request
-            logger.info(methodName + "fetching circles for region code: "+regionCode);
-
-            // call service layer
-            List<CircleMaster> circleList = rapdrpService.getCircleList(regionCode);
-
-            //handle empty result
-            if (circleList == null | circleList.isEmpty())
-            {
-                logger.info(methodName + "No circles found for region code:"+regionCode);
-                return ResponseEntity.notFound().build();//404 not found
-            }
-
-            // return data with 200 ok
-            return ResponseEntity.ok(circleList);
-        }
-        catch (Exception ex)
-        {
-            logger.error(methodName + "Error occurred while fetching circles", ex);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
-    }
-*/

@@ -19,9 +19,9 @@ public class CustomUserDetailsService implements UserDetailsService {
         @Override
         public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
             com.anilscript.GetAPIwz.loginModule.model.User user = userRepo.findByUsername(username)
-                    .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+                    .orElseThrow(() -> new UsernameNotFoundException("User not found##"));
 
-            System.out.println("User details = "+ user.toString());
+            System.out.println("User details## = "+ user.toString());
             return new org.springframework.security.core.userdetails.User(
                     user.getUsername(),
                     user.getPassword(),
