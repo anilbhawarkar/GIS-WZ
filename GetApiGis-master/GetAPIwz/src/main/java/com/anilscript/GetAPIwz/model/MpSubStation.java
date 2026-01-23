@@ -37,6 +37,7 @@ public class MpSubStation {
     @Column(name = "division_code")
     private String divisionCode;
 
+    @Id
     @Column(name = "sub_station_code")
     private String subStationCode;
 
