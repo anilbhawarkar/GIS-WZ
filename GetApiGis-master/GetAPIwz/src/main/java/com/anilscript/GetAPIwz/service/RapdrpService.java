@@ -237,4 +237,8 @@ public class RapdrpService {
         return rapdrpRepository.getEstimateNoList(circleId);
 
     }
+
+    public List<MpSubStation> getSubStation2(RapdrpLocationModel feederSearch) {
+        return rapdrpRepository.getSubStation2(feederSearch);
+    }
 }

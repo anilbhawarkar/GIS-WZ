@@ -6,11 +6,14 @@ import com.anilscript.GetAPIwz.model.SubStationMaster;
 import com.anilscript.GetAPIwz.model.UpdateEstimateModel;
 import com.anilscript.GetAPIwz.service.SubStationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @CrossOrigin(origins = "*")
@@ -24,12 +27,12 @@ public class SubStationController {
     private SubStationService subStationService;
 
 
-    @GetMapping("/allsubstation")
-    public List<SubStationMaster> getAllSubStation()
-    {
-        System.out.println("in getallsubstation");
-        return subStationService.getAllSubStation();
-    }
+//    @GetMapping("/allsubstation")
+//    public List<SubStationMaster> getAllSubStation()
+//    {
+//        System.out.println("in getallsubstation");
+//        return subStationService.getAllSubStation();
+//    }
 
     @PostMapping("/updateestimate_")
     public String updateEstimate(@RequestBody NewUpdateEstimateModel model)
@@ -38,18 +41,19 @@ public class SubStationController {
 
         System.out.println(model.toString());
 
-
-//        new procedure for estimate update
-//        String Sql = """
-//            INSERT INTO electric.estimate_details_list(structure, estimateno)
-//            VALUES (?, ?)
-//        """;
-//        int status = jdbcTemplateObject.update(Sql,model.getStructure(),model.getEstimateNo());
-//        System.out.println("Status" + status);
-
-
         return "Estimate detail updated successfully!";
     }
 
+    @GetMapping("/reports/estimates")
+    public ResponseEntity<?> getSubStationsWithEstimates() {
+
+        Map<String, Object> response = new HashMap<>();
+        response.put("status", "SUCCESS");
+        response.put("timestamp", LocalDateTime.now());
+        response.put("data", subStationService.getSubStationEstimates());
+        response.put("message", "Substations with tagged estimates fetched successfully");
+
+        return ResponseEntity.ok(response);
+    }
 
 }

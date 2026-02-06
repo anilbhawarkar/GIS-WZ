@@ -785,5 +785,107 @@ public class RapdrpRepository {
         System.out.println("###estimateno ###: "+estimateno.toString());
         return estimateno;
     }
+
+    public List<MpSubStation> getSubStation2(RapdrpLocationModel feederSearch) {
+        List<MpSubStation> mpSubStationsList = new ArrayList<>();
+        try {
+            String region = feederSearch.getCode_of_region();
+            String circle = feederSearch.getCode_of_circle();
+            String division = feederSearch.getCode_of_division();
+            String dc = feederSearch.getCode_of_distribution_center();
+
+            //String url = "select * from auth.mpsubstation where division_code = '"+division+"' OR circle_code='"+circle+"' OR   region = '"+region+"'";
+            String url = "select * from auth.getsubstation2('" + region + "','" + circle + "','" + division + "','" + dc + "')";
+            //System.out.println(feederSearch);
+            System.out.println(url);
+//            int total = 0;
+            List<Map<String, Object>> _stats = jdbcTemplateObject.queryForList(url);
+            System.out.println("data size" + _stats.size());
+            if (_stats.size() > 0) {
+                for (Map row : _stats) {
+                    //System.out.println(row);
+                    MpSubStation obj = new MpSubStation();
+                    obj.setRegionName((String) row.get("region_name"));
+                    obj.setRegionCode((String) row.get("region"));
+                    obj.setCircleName((String) row.get("circle_name"));
+                    obj.setCircleCode((String) row.get("circle_code"));
+                    obj.setDivisionName((String) row.get("division_name"));
+                    obj.setDivisionCode((String) row.get("division_code"));
+                    obj.setSubStationCode((String) row.get("sub_station_code"));
+                    obj.setSubStationName((String) row.get("sub_station_name"));
+                    obj.setLatitude((String) row.get("latitude"));
+                    obj.setLongitude((String) row.get("longitude"));
+                    obj.setFeederCount11Kv((String) row.get("feeder_count_11_kv"));
+                    mpSubStationsList.add(obj);
+                    //System.out.println("obj value = "+obj.toString());
+                }
+            }
+
+        } catch (TypeMismatchException e) {
+            throw new IllegalArgumentException(e);
+        } catch (Exception ex) {
+            throw ex;
+        } finally {
+            return mpSubStationsList;
+        }
+    }
+
+    public List<FeederList> getFeederListByPaging(FeederList feederSearch) {
+        List<FeederList> feederList = new ArrayList<>();
+        try {
+            Integer ST = feederSearch.getSearch_type();
+            String region = feederSearch.getCode_of_region();
+            String circle = feederSearch.getCode_of_circle();
+            String div = feederSearch.getCode_of_division();
+            String dc = feederSearch.getCode_of_distribution_center();
+            String kv_33 = feederSearch.getSearch_33KV_feeder();
+            String kv_11 = feederSearch.getSearch_11KV_feeder();
+            Integer pageno = feederSearch.getPage_no();
+            Integer pagesize = feederSearch.getPage_size();
+            String Sql = " select * from electric.feeder_master_search_result_paging(" + ST.toString() + ",'" + region + "','" + circle + "','" + div + "','" + dc + "','" + kv_33 + "','" + kv_11 + "'," + pageno.toString() + "," + pagesize.toString() + ")";
+            System.out.println(Sql);
+            List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
+            if (_feeders.size() > 0) {
+                for (Map row : _feeders) {
+                    FeederList fMaster = new FeederList();
+                    //fMaster.setId((Integer) row.get("ogc_fid"));
+                    fMaster.setRow_no(((Long) row.get("row_no")));
+                    fMaster.setCode_of_distribution_center(String.valueOf(row.get("code_of_distribution_center")));
+                    fMaster.setName_of_distribution_center(String.valueOf(row.get("name_of_distribution_center")));
+                    fMaster.setCode_of_33_kv_feeder(String.valueOf(row.get("code_of_33_kv_feeder")));
+                    fMaster.setName_of_33_kv_feeder(String.valueOf(row.get("name_of_33_kv_feeder")));
+                    fMaster.setCode_of_11_kv_feeder(String.valueOf(row.get("code_of_11_kv_feeder")));
+                    fMaster.setName_of_11_kv_feeder(String.valueOf(row.get("name_of_11_kv_feeder")));
+                    fMaster.setCategory_of_11_kv_feeder(String.valueOf(row.get("category_of_11_kv_feeder")));
+                    fMaster.setFeeder_33_kv_user(String.valueOf(row.get("user_of_33_kv_feeder")));
+                    fMaster.setFeeder_33_kv_assigned_on(String.valueOf(row.get("assigned_on_33_kv_feeder")));
+                    fMaster.setUser_name_33_kv(String.valueOf(row.get("user_name_33_kv_feeder")));
+                    fMaster.setFeeder_11_kv_user(String.valueOf(row.get("user_of_11_kv_feeder")));
+                    fMaster.setFeeder_11_kv_assigned_on(String.valueOf(row.get("assigned_on_11_kv_feeder")));
+                    fMaster.setUser_name_11_kv(String.valueOf(row.get("user_name_11_kv_feeder")));
+                    fMaster.setFeederuserid_33_kv(((Integer) row.get("feeder_surveyor_id_33_kv")));
+                    fMaster.setFeederuserid_11_kv(((Integer) row.get("feeder_surveyor_id_11_kv")));
+                    fMaster.setCompletion_request(String.valueOf(row.get("completion_request")));
+                    fMaster.setCompletion_request_date(String.valueOf(row.get("completion_request_date")));
+                    fMaster.setIs_completed(((Integer) row.get("is_completed")));
+                    fMaster.setTotal_rows(((Long) row.get("total_rows")));
+                    fMaster.setName_of_ehv_substation(String.valueOf(row.get("name_of_ehv_substation")));
+                    fMaster.setCode_of_ehv_substation(String.valueOf(row.get("code_of_ehv_substation")));
+                    fMaster.setName_of_33_11_kv_substation_11kv(String.valueOf(row.get("name_of_33_11_kv_substation")));
+                    fMaster.setCode_of_33_11_kv_substation_11kv(String.valueOf(row.get("code_of_33_11_kv_substation")));
+                    fMaster.setName_of_33_11_kv_substation_33kv(String.valueOf(row.get("name_of_33_11_kv_substation")));
+                    fMaster.setCode_of_33_11_kv_substation_33kv(String.valueOf(row.get("code_of_33_11_kv_substation")));
+                    fMaster.setFeeder_survey_type(String.valueOf(row.get("feeder_survey_type")));
+                    feederList.add(fMaster);
+                }
+            }
+        } catch (TypeMismatchException e) {
+            throw new IllegalArgumentException(e);
+        } catch (Exception ex) {
+            throw ex;
+        } finally {
+            return feederList;
+        }
+    }
 }
 

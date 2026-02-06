@@ -46,15 +46,46 @@ public class AuthController {
 private CustomUserDetailsService customUserDetailsService;
 
     @PostMapping("/login")
-    public Map<String, String> login(@RequestParam String username, @RequestParam String password) {
-        System.out.println("User Name = "+ username);
-        System.out.println("Password = "+password);
-        authManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
-//        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
-        User user = customUserDetailsService.getUserEntityByUsername(username);
-        String token = jwtUtil.generateToken(user, user.getRole(), user.getAccessLevel());
-        return Map.of("token", token);
+    public Map<String, String> login(
+            @RequestParam String username,
+            @RequestParam String password) {
+
+        try {
+            // 1. Authenticate username & password
+            authManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(username, password)
+            );
+
+            // 2. Fetch full user entity (for JWT claims)
+            User user =
+                    customUserDetailsService.getUserEntityByUsername(username);
+
+            // 3. Generate JWT token
+            String token =
+                    jwtUtil.generateToken(
+                            user,
+                            user.getRole(),
+                            user.getAccessLevel()
+                    );
+
+            // 4. Return token
+            return Map.of("token", token);
+
+        } catch (BadCredentialsException e) {
+            throw new RuntimeException("Invalid username or password");
+        }
     }
+
+
+//    @PostMapping("/login")
+//    public Map<String, String> login(@RequestParam String username, @RequestParam String password) {
+//        System.out.println("User Name = "+ username);
+//        authManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
+////        UserDetails userDetails = userDetailsService.loadUserByUsername(username);
+//        User user = customUserDetailsService.getUserEntityByUsername(username);
+//        String token = jwtUtil.generateToken(user, user.getRole(), user.getAccessLevel());
+//        return Map.of("token", token);
+//    }
 
 
 //    Old working

@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -14,6 +15,10 @@ public class EstimateController {
 
     @Autowired
     private EstimateService estimateService;
+
+    static EstimateController createEstimateController() {
+        return new EstimateController();
+    }
 
     @PostMapping("/updateestimate")
     public ResponseEntity<?> updateEstimate(@RequestBody NewUpdateEstimateModel model) {
@@ -28,35 +33,23 @@ public class EstimateController {
         return ResponseEntity.ok(Map.of("message", "Estimate updated successfully"));
     }
 
-//    @PostMapping("/updateestimate")
-//    public Object updateEstimate(@RequestBody NewUpdateEstimateModel model) {
-//
-//        if (model.getEstimateNo() == null) {
-//            return ResponseEntity.badRequest()
-//                    .body("Estimate Number is required for update");
-//        }
-//        return estimateService.updateEstimate(model);
-//
-//    }
-//        estimateService.updateEstimate(model);
-//        return ResponseEntity.ok("Estimate detail updated successfully!");
-//    }
+    @GetMapping("/getestimatelist")
+    public ResponseEntity<?> getDataEstimate(@RequestParam String estimateno)
+    {
+        if (estimateno == null || estimateno.isBlank())
+        {
+            return ResponseEntity.badRequest()
+                    .body("Estimate Number not found");
+        }
+        List<Map<String, Object>> data = estimateService.getDataEstimate(estimateno);
+        return ResponseEntity.ok(data);
+    }
 
-//    @PostMapping("/updateestimate")
-//    public String updateEstimate(@RequestBody NewUpdateEstimateModel model)
-//    {
-//        System.out.println(model.toString());
-//
-//        String status = estimateService.updateEstimate(model);
-//        System.out.println("Status = "+status);
-//
-//        return "Estimate detail updated successfully!";
-//    }
+    @GetMapping("/report/estimateupdate")
+    public ResponseEntity<?> getEstimateReport()
+    {
+        List<Map<String, Object>> data = estimateService.getEstimateReport();
+        return ResponseEntity.ok(data);
+    }
+
 }
-//        //        new procedure for estimate update
-//        String Sql2 = """
-//            INSERT INTO electric.estimate_details_list(structure_type, structure_code, estimateno)
-//            VALUES (?, ?,?)
-//        """;
-//        int status2 = jdbcTemplateObject.update(Sql2,model.getStructureType(),model.getStructureCode(),model.getEstimateNo());
-//        System.out.println("Status" + status2);
