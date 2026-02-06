@@ -5,3 +5,13 @@
 2026-02-06T11:42:43.797+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-9] c.a.G.controller.RapdrpController        : gethirarchy() called for the Location code : 3365200
 2026-02-06T11:42:43.934+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-10] c.a.G.controller.RapdrpController        : getDcListByDivision()is called for division code: 3365200
 2026-02-06T11:42:43.934+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-10] c.a.G.controller.RapdrpController        : getDcListByDivision()Fetching Distribution center for division code: 3365200
+2026-02-06T11:59:11.020+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-2] c.a.G.controller.RapdrpController        : gethirarchy() called for the Location code : 3365200
+2026-02-06T11:59:11.128+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-4] c.a.G.controller.RapdrpController        : getDcListByDivision()is called for division code: 3365200
+2026-02-06T11:59:11.128+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-4] c.a.G.controller.RapdrpController        : getDcListByDivision()Fetching Distribution center for division code: 3365200
+2026-02-06T12:33:30.505+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-10] c.a.G.controller.RapdrpController        : gethirarchy() called for the Location code : 3365200
+2026-02-06T12:33:30.663+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-1] c.a.G.controller.RapdrpController        : gethirarchy() called for the Location code : 3365200
+2026-02-06T12:33:30.705+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-3] c.a.G.controller.RapdrpController        : getDcListByDivision()is called for division code: 3365200
+2026-02-06T12:33:30.705+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-3] c.a.G.controller.RapdrpController        : getDcListByDivision()Fetching Distribution center for division code: 3365200
+2026-02-06T12:40:58.020+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-4] c.a.G.controller.RapdrpController        : gethirarchy() called for the Location code : 3365200
+2026-02-06T12:40:58.084+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-5] c.a.G.controller.RapdrpController        : getDcListByDivision()is called for division code: 3365200
+2026-02-06T12:40:58.087+05:30  INFO 32656 --- [GetAPIwz] [http-nio-8080-exec-5] c.a.G.controller.RapdrpController        : getDcListByDivision()Fetching Distribution center for division code: 3365200
