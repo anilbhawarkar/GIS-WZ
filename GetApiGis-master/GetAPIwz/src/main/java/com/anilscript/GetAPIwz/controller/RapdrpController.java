@@ -390,4 +390,10 @@ public class RapdrpController {
 //    rapdrpRespository.getFeederListByPaging(feederSearch)
     }
 
+  @PostMapping("/getfeederdata")
+  public Object GetFeederData(@RequestBody feederentryupdate feeder_data) {
+    System.out.println(feeder_data.toString());
+    return rapdrpRespository.GetFeederData(feeder_data);
+  }
+
 }

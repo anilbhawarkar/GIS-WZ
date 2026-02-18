@@ -55,7 +55,7 @@ public class EstimateService {
                 if(estimate.equals(model.getEstimateNo()))
                 {
                     System.out.println("String is equeal");
-                    throw new InvalidInputException("Estimate Number is already updated for substation");
+                    throw new InvalidInputException("Estimate Number is already updated");
                 }
             }
         }
@@ -69,9 +69,13 @@ public class EstimateService {
         return estimateRepository.getDataEstimate(estimateno);
     }
 
-    public List<Map<String, Object>> getEstimateReport() {
-        return estimateRepository.getEstimateReport();
+    public List<Map<String, Object>> reportEstimateUpdatedCircle() {
+        return estimateRepository.reportEstimateUpdatedCircle();
     }
+
+  public List<Map<String, Object>> reportEstimateUpdatedDivision() {
+    return estimateRepository.reportEstimateUpdatedDivision();
+  }
 
 
 //    public List<String> getEstimateNoList(String circleId) {

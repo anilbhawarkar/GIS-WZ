@@ -2,6 +2,7 @@ package com.anilscript.GetAPIwz.controller;
 
 import com.anilscript.GetAPIwz.model.NewUpdateEstimateModel;
 import com.anilscript.GetAPIwz.service.EstimateService;
+import com.anilscript.GetAPIwz.service.EstimateSummaryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,9 @@ public class EstimateController {
     static EstimateController createEstimateController() {
         return new EstimateController();
     }
+
+    @Autowired
+    private EstimateSummaryService summaryService;
 
     @PostMapping("/updateestimate")
     public ResponseEntity<?> updateEstimate(@RequestBody NewUpdateEstimateModel model) {
@@ -45,11 +49,30 @@ public class EstimateController {
         return ResponseEntity.ok(data);
     }
 
-    @GetMapping("/report/estimateupdate")
-    public ResponseEntity<?> getEstimateReport()
+    @GetMapping("/report/estimateupdatedcircle")
+    public ResponseEntity<?> reportEstimateUpdatedCircle()
     {
-        List<Map<String, Object>> data = estimateService.getEstimateReport();
+        List<Map<String, Object>> data = estimateService.reportEstimateUpdatedCircle();
         return ResponseEntity.ok(data);
     }
 
+  @GetMapping("/report/estimateupdateddivision")
+  public ResponseEntity<?> reportEstimateUpdatedDivision()
+  {
+    List<Map<String, Object>> data = estimateService.reportEstimateUpdatedDivision();
+    return ResponseEntity.ok(data);
+  }
+
+
+  @GetMapping("/summary/chart")
+  public ResponseEntity<?> getChartSummary(
+    @RequestParam(required = false) String circle,
+    @RequestParam(required = false) String division,
+    @RequestParam(required = false) String dc) {
+
+    System.out.println("circle=" + circle +", division="+ ", dc="+dc);
+    return ResponseEntity.ok(
+      summaryService.getChartSummary(circle, division, dc)
+    );
+  }
 }

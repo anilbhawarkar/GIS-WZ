@@ -53,4 +53,10 @@ public class MpSubStation {
     @Column(name = "feeder_count_11_kv")
     private String feederCount11Kv;
 
+    @Column(name = "dc_name")
+    private String dcName;
+
+    @Column(name = "dc_code")
+    private String dcCode;
+
 }

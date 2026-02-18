@@ -139,8 +139,10 @@ public class RapdrpRepository {
                     obj.setLatitude((String) row.get("latitude"));
                     obj.setLongitude((String) row.get("longitude"));
                     obj.setFeederCount11Kv((String) row.get("feeder_count_11_kv"));
+                    obj.setDcName((String) row.get("dc_name"));
+                    obj.setDcCode((String) row.get("dc_code"));
                     mpSubStationsList.add(obj);
-                    //System.out.println("obj value = "+obj.toString());
+                    System.out.println("obj value = "+obj.toString());
                 }
             }
 
@@ -887,5 +889,17 @@ public class RapdrpRepository {
             return feederList;
         }
     }
+
+  public Object GetFeederData(feederentryupdate feeder_data) {
+    try {
+      String feeder_code = feeder_data.getFeeder_code();
+      String feeder_type = feeder_data.getFeeder_type();
+      String Sql = " select * from electric.get_feeder_data('" + feeder_code + "','" + feeder_type + "')";
+      List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
+      return _feeders;
+    } catch (Exception ex) {
+      return false;
+    }
+  }
 }
 
