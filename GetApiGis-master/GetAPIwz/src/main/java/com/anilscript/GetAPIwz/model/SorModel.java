@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "sor_data")
+@Table(name = "sor_data", schema = "mpwz")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

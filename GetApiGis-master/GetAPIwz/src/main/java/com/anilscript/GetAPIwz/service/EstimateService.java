@@ -42,7 +42,7 @@ public class EstimateService {
         }
 //      preventing duplicate entries in substation
         System.out.println("preventing duplicate entries");
-        String Sql = "select * from electric.estimate_details_list where structure_code = '"+model.getStructureCode()+"'";
+        String Sql = "select * from mpwz.estimate_details_list where structure_code = '"+model.getStructureCode()+"'";
         System.out.println(Sql);
         List<Map<String, Object>> data = jdbcTemplateObject.queryForList(Sql);
         System.out.println(data.size());
@@ -76,6 +76,10 @@ public class EstimateService {
   public List<Map<String, Object>> reportEstimateUpdatedDivision() {
     return estimateRepository.reportEstimateUpdatedDivision();
   }
+
+    public List<Map<String, Object>> reportEstimateUpdatedList() {
+        return estimateRepository.reportEstimateUpdatedList();
+    }
 
 
 //    public List<String> getEstimateNoList(String circleId) {

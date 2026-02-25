@@ -11,6 +11,6 @@ import java.util.List;
 @Repository
 public interface LocationRepository extends JpaRepository<LocationMaster, String> {
 
-    @Query(value = "SELECT location_code FROM public.location_master WHERE division_code = :division", nativeQuery = true)
+    @Query(value = "SELECT location_code FROM mpwz.location_master WHERE division_code = :division", nativeQuery = true)
     List<String> findDcListByDivision(@Param("division") String division);
 }

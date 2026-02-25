@@ -6,7 +6,7 @@ import lombok.*;
 import org.springframework.stereotype.Component;
 
 @Entity
-@Table(name = "mpsubstation" , schema = "auth")
+@Table(name = "mpsubstation" , schema = "mpwz")
 @Getter
 @Setter
 @NoArgsConstructor

@@ -4,7 +4,7 @@ import lombok.Data;
 
 
 @Entity
-@Table(name = "user_details", schema = "auth")
+@Table(name = "user_base_details", schema = "mpwz")
 @Data
 //@Getter
 //@Setter

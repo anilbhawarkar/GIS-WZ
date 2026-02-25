@@ -6,7 +6,7 @@ import lombok.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "estimate_details_list", schema = "electric")
+@Table(name = "estimate_details_list", schema = "mpwz")
 @Getter
 @Setter
 @NoArgsConstructor

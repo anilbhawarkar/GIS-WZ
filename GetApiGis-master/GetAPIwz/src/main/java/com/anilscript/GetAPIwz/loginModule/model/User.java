@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 
 
 @Entity
-@Table(name = "user_master", schema = "auth")
+@Table(name = "user_master", schema = "mpwz")
 @Data
 @Getter
 @Setter

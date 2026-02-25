@@ -15,22 +15,22 @@ import lombok.Setter;
 @Setter
 public class CircleMaster {
     @Id
-    @Column(name="circle_id")
+    @Column(name="circleid")
     private int circleId;
 
-    @Column(name="state_id")
+    @Column(name="stateid")
     private int stateId;
 
-    @Column(name = "circle_name")
+    @Column(name = "circlename")
     private String circleName;
 
-    @Column(name = "region_id")
+    @Column(name = "regionid")
     private int regionId;
 
-    @Column(name = "circle_code")
+    @Column(name = "circlecode")
     private String circleCode;
 
-    @Column(name = "region_code")
+    @Column(name = "regioncode")
     private String regionCode;
 
 }

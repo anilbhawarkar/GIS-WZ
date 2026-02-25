@@ -13,7 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "office_geo_master")
+@Table(name = "office_geo_master", schema = "mpwz")
 public class OfficeGeoMaster {
 
     @Id

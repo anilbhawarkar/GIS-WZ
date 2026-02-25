@@ -6,7 +6,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table(name = "location_master")
+@Table(name = "location_master" , schema = "mpwz")
 @Getter
 @Setter
 @ToString

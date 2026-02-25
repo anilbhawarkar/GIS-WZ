@@ -7,7 +7,7 @@ import lombok.Setter;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "civil_work", schema = "civil")
+@Table(name = "civil_work", schema = "mpwz")
 @Getter
 @Setter
 
@@ -37,6 +37,7 @@ public class CivilWorkModel {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "office_geo_id", referencedColumnName = "id")
     @JsonBackReference
+//    @Column(name = "office_geo_id")
     private OfficeGeoMaster officeGeoMaster;
 
 

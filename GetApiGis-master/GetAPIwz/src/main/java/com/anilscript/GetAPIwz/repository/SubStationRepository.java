@@ -29,8 +29,8 @@ public class SubStationRepository {
                 e.estimateno,
                 s.latitude,
                 s.longitude
-            FROM electric.sub_station_master s
-            JOIN electric.estimate_details_list e
+            FROM mpwz.sub_station_master s
+            JOIN mpwz.estimate_details_list e
                  ON s.sub_station_code = e.structure_code
             WHERE e.estimateno IS NOT NULL
             ORDER BY

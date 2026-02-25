@@ -16,18 +16,18 @@ import lombok.Setter;
 public class DivisionMaster {
 
     @Id
-    @Column(name = "division_id")
+    @Column(name = "divisionid")
     private int divisionId;
 
-    @Column(name = "division_name")
+    @Column(name = "divisionname")
     private String divisionName;
 
-    @Column(name = "division_code")
+    @Column(name = "divisioncode")
     private String divisionCode;
 
-    @Column(name = "circle_code")
+    @Column(name = "circlecode")
     private String circleCode;
 
-    @Column(name = "circle_id")
+    @Column(name = "circleid")
     private int circleId;
 }

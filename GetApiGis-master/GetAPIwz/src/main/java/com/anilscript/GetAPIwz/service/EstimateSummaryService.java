@@ -28,7 +28,7 @@ public class EstimateSummaryService {
                    d.structure_type,
                 d.structure_code,
                    COUNT(*) AS total_count
-               FROM public.location_master c
+               FROM mpwz.location_master c
                JOIN (
 
                    SELECT
@@ -40,8 +40,8 @@ public class EstimateSummaryService {
                   s.dc_code,
                        e.structure_type,
                   e.structure_code
-                   FROM auth.mpsubstation s
-                   JOIN electric.estimate_details_list e
+                   FROM mpwz.mpsubstation s
+                   JOIN mpwz.estimate_details_list e
                        ON s.sub_station_code = e.structure_code
 
                    UNION ALL
@@ -55,7 +55,7 @@ public class EstimateSummaryService {
                   ss.subdivision_id as dc_code,
                        e.structure_type,
                   e.structure_code
-                   FROM electric.estimate_details_list e
+                   FROM mpwz.estimate_details_list e
                    JOIN electric.support_structure ss
                        ON ss.pole_code = e.structure_code
 
@@ -170,38 +170,3 @@ public class EstimateSummaryService {
     return response;
   }
 }
-
-//            SELECT
-//                 c.circle_name,
-//                 d.division_name,
-//                 d.dc_name,
-//                 d.structure_type,
-//                 COUNT(*) AS total_count
-//             FROM public.location_master c
-//             JOIN (
-//
-//                 SELECT
-//                s.circle_name,
-//                     s.circle_code,
-//                     s.division_name,
-//                 s.division_code,
-//                     s.dc_name,
-//                     e.structure_type
-//                 FROM auth.mpsubstation s
-//                 JOIN electric.estimate_details_list e
-//                     ON s.sub_station_code = e.structure_code
-//
-//                 UNION ALL
-//
-//                 SELECT
-//                ss.circle_name,
-//                     ss.circle_id AS circle_code,
-//                     ss.division_name,
-//                ss.division_id as division_code,
-//                     ss.subdivision_name as dc_name,
-//                     e.structure_type
-//                 FROM electric.estimate_details_list e
-//                 JOIN electric.support_structure ss
-//                     ON ss.pole_code = e.structure_code
-//
-//             ) d ON c.circle_code = d.circle_code

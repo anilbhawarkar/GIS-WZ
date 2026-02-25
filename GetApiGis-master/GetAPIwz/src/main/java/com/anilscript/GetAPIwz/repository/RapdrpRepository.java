@@ -118,7 +118,7 @@ public class RapdrpRepository {
             String division = feederSearch.getCode_of_division();
 
             //String url = "select * from auth.mpsubstation where division_code = '"+division+"' OR circle_code='"+circle+"' OR   region = '"+region+"'";
-            String url = "select * from auth.getsubstation('" + region + "','" + circle + "','" + division + "')";
+            String url = "select * from mpwz.getsubstation('" + region + "','" + circle + "','" + division + "')";
             //System.out.println(feederSearch);
             System.out.println(url);
 //            int total = 0;
@@ -901,5 +901,43 @@ public class RapdrpRepository {
       return false;
     }
   }
+
+    public List<UserBaseDetailsFeederAssignment> getUserListForFeederMapping(UserBaseDetailsFilter filter) {
+        List<UserBaseDetailsFeederAssignment> lstUser = new ArrayList<>();
+        try {
+            Integer region = filter.getRegionid();
+            Integer circle = filter.getCircleid();
+            Integer div = filter.getDivisionid();
+            Integer subdiv = filter.getSubdivisionid();
+            Integer town = filter.getTownid();
+            String srhTxt = filter.getSearch_text();
+            List<Map<String, Object>> _users = jdbcTemplateObject.queryForList(" select * from electric._cs_get_user_list_for_feeder_mapping(" +
+                    region.toString() + "," + circle.toString() + "," + div.toString() + "," + subdiv.toString() + "," + town.toString() + ",'" + srhTxt + "')");
+            if (_users.size() > 0) {
+                for (Map row : _users) {
+                    UserBaseDetailsFeederAssignment objuser = new UserBaseDetailsFeederAssignment();
+                    objuser.setUsername(String.valueOf(row.get("_username")));
+                    objuser.setCircleid((Integer) row.get("_circleid"));
+                    objuser.setDivisionid((Integer) row.get("_divisionid"));
+                    objuser.setSubdivisionid((Integer) row.get("_subdivisionid"));
+//                    objuser.setTownid((Integer) row.get("_town_id"));
+//                    objuser.setMobile_number(String.valueOf(row.get("_mobile_number")));
+                    objuser.setFirstname(String.valueOf(row.get("first_name")));
+                    objuser.setLastname(String.valueOf(row.get("last_name")));
+//                    objuser.setEmail(String.valueOf(row.get("email")));
+                    objuser.setSubdivisioncode(String.valueOf(row.get("subdivisioncode")));
+                    objuser.setCirclecode(String.valueOf(row.get("circlecode")));
+                    objuser.setDivisioncode(String.valueOf(row.get("divisioncode")));
+                    objuser.setRegionid((Integer) row.get("_regionid"));
+                    objuser.setRegioncode(String.valueOf(row.get("regioncode")));
+                    objuser.setUserrole(String.valueOf(row.get("userrole")));
+                    lstUser.add(objuser);
+                }
+            }
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+        return lstUser;
+    }
 }
 

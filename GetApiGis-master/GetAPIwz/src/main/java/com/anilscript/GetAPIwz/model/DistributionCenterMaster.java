@@ -11,7 +11,7 @@ import org.locationtech.jts.geom.Geometry;
 @Entity
 @Getter
 @Setter
-@Table(name = "distribution_center_master", schema = "auth")
+@Table(name = "distribution_center_master", schema = "mpwz")
 public class DistributionCenterMaster {
 
     @Id

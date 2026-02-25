@@ -56,6 +56,13 @@ public class EstimateController {
         return ResponseEntity.ok(data);
     }
 
+    @GetMapping("/report/estimateupdatedlist")
+    public ResponseEntity<?> reportEstimateUpdatedList()
+    {
+        List<Map<String, Object>> data = estimateService.reportEstimateUpdatedList();
+        return ResponseEntity.ok(data);
+    }
+
   @GetMapping("/report/estimateupdateddivision")
   public ResponseEntity<?> reportEstimateUpdatedDivision()
   {
