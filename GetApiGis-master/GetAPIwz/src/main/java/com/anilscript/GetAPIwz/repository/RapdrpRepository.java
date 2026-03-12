@@ -911,9 +911,14 @@ public class RapdrpRepository {
             Integer subdiv = filter.getSubdivisionid();
             Integer town = filter.getTownid();
             String srhTxt = filter.getSearch_text();
-            List<Map<String, Object>> _users = jdbcTemplateObject.queryForList(" select * from electric._cs_get_user_list_for_feeder_mapping(" +
-                    region.toString() + "," + circle.toString() + "," + div.toString() + "," + subdiv.toString() + "," + town.toString() + ",'" + srhTxt + "')");
+            String Sql = " select * from electric._cs_get_user_list_for_feeder_mapping(" + region.toString() + "," + circle.toString() + "," + div.toString() + "," + subdiv.toString() + "," + town.toString() + ",'" + srhTxt + "')";
+            System.out.println("Query " +Sql);
+
+//            List<Map<String, Object>> _users = jdbcTemplateObject.queryForList(" select * from electric._cs_get_user_list_for_feeder_mapping(" +
+//                    region.toString() + "," + circle.toString() + "," + div.toString() + "," + subdiv.toString() + "," + town.toString() + ",'" + srhTxt + "')");
+            List<Map<String, Object>> _users = jdbcTemplateObject.queryForList(Sql);
             if (_users.size() > 0) {
+
                 for (Map row : _users) {
                     UserBaseDetailsFeederAssignment objuser = new UserBaseDetailsFeederAssignment();
                     objuser.setUsername(String.valueOf(row.get("_username")));
@@ -938,6 +943,68 @@ public class RapdrpRepository {
             exception.printStackTrace();
         }
         return lstUser;
+    }
+
+    public List<FeederSurveyReturnModel> save11KVFeederSurveyor(FeederSurveyorTagModel tData) {
+        List<FeederSurveyReturnModel> statObj = new ArrayList<>();
+        try {
+            String _assigned_by = tData.getAssigned_by();
+            String _user_id = tData.getUser_id();
+            String _feeder_survey_type = tData.getFeeder_survey_type();
+            Integer _id = tData.getFeederuserid();
+            String _code_of_distribution_center = tData.getCode_of_distribution_center();
+            String _feeder_11_kv_code = tData.getFeeder_11_kv_code();
+            String Sql = " select * from electric.repdrp_insert_update_feeder_surveyor_tag('"
+                    + _assigned_by + "','" + _user_id + "','" + _feeder_survey_type + "'," + _id.toString() + ",'" + _code_of_distribution_center + "',null,'" + _feeder_11_kv_code + "',null)";
+            System.out.println("Query: "+Sql);
+            List<Map<String, Object>> _stats = jdbcTemplateObject.queryForList(Sql);
+            if (_stats.size() > 0) {
+                for (Map row : _stats) {
+                    FeederSurveyReturnModel fsResult = new FeederSurveyReturnModel();
+                    fsResult.set_tagged_duplicate_id(((Integer) row.get("_tagged_duplicate_id")));
+                    fsResult.set_duplicate_33kv_feeder(String.valueOf(row.get("_duplicate_33kv_feeder")));
+                    fsResult.set_duplicate_11kv_feeder(String.valueOf(row.get("_duplicate_11kv_feeder")));
+                    fsResult.set_duplicate_lt_feeder(String.valueOf(row.get("_duplicate_lt_feeder")));
+                    fsResult.set_o_response_id(((Integer) row.get("_o_response_id")));
+                    statObj.add(fsResult);
+                }
+            }
+        } catch (TypeMismatchException e) {
+            throw new IllegalArgumentException(e);
+        } catch (Exception ex) {
+            throw ex;
+        } finally {
+            System.out.println("Result : "+statObj);
+            return statObj;
+        }
+    }
+
+    public List<FeederSurveyorHistoryModel> getFeederSurveyorHistoryFeederwise(FeederSurveyorHistoryModel search) {
+        List<FeederSurveyorHistoryModel> history = new ArrayList<>();
+        try {
+            String feeder_code = search.getCode_of_feeder();
+            String DC = search.getCode_of_distribution_center();
+            List<Map<String, Object>> _stats = jdbcTemplateObject.queryForList(" select * from electric.rapdrp_feeder_surveyor_tag_history_feederwise('"
+                    + feeder_code + "','" + DC + "')");
+            System.out.println(_stats);
+            if (_stats.size() > 0) {
+                for (Map row : _stats) {
+                    FeederSurveyorHistoryModel hist = new FeederSurveyorHistoryModel();
+                    hist.setActivity(String.valueOf(row.get("activity")));
+                    hist.setActivity_by(String.valueOf(row.get("activity_by")));
+                    hist.setActivity_on(String.valueOf(row.get("activity_on")));
+                    hist.setTagged_user(String.valueOf(row.get("tagged_user")));
+                    hist.setActivity_flag(((Integer) row.get("activity_flag")));
+                    history.add(hist);
+                }
+            }
+        } catch (TypeMismatchException e) {
+            throw new IllegalArgumentException(e);
+        } catch (Exception ex) {
+            throw ex;
+        } finally {
+            return history;
+        }
     }
 }
 

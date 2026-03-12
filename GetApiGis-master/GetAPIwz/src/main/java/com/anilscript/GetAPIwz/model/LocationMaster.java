@@ -40,7 +40,20 @@ public class LocationMaster {
 
     @Column(name = "area_type")
     private String areaType;
+//new columns add for hirarchy for usersearchlist
+    @Column(name = "circleid")
+    private String circleId;
 
+    @Column(name="divisionid")
+    private String divisionId;
 
+    @Column(name="subdivisionid")
+    private String subDivisionId;
+
+    @Column(name = "distributioncenterid")
+    private String distributionCenterId;
+
+    @Column(name = "regionid")
+    private String regionId;
 }
 

@@ -14,6 +14,9 @@ public class UserBaseDetailsFilter {
     @Nullable
     public Integer townid;
 
+    public String usertype;
+    public String search_text;
+
     public String getUsertype() {
         return usertype;
     }
@@ -21,10 +24,6 @@ public class UserBaseDetailsFilter {
     public void setUsertype(String usertype) {
         this.usertype = usertype;
     }
-
-    public String usertype;
-    public String search_text;
-
 
     public Integer getRegionid() {
         return regionid;

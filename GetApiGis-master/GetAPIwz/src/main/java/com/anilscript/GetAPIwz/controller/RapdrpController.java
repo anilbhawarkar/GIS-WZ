@@ -401,4 +401,14 @@ public class RapdrpController {
     public List<UserBaseDetailsFeederAssignment> getUserListForFeederMapping(@RequestBody UserBaseDetailsFilter filter) {
         return rapdrpRespository.getUserListForFeederMapping(filter);
     }
+    @PostMapping("/save11kvfeedersurveyor")
+    public List<FeederSurveyReturnModel> save11KVFeederSurveyor(@RequestBody FeederSurveyorTagModel feederSurveyorTagModel) {
+        return this.rapdrpRespository.save11KVFeederSurveyor(feederSurveyorTagModel);
+    }
+
+    @PostMapping("/feedersurveyorhistoryfeederwise")
+    public List<FeederSurveyorHistoryModel> getFeederSurveyorHistoryFeederwise(@RequestBody FeederSurveyorHistoryModel search) {
+        return this.rapdrpRespository.getFeederSurveyorHistoryFeederwise(search);
+    }
+
 }
