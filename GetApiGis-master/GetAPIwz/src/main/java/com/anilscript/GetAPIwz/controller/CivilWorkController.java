@@ -18,9 +18,11 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,41 +87,126 @@ public class CivilWorkController {
 //    public List<CivilWorkOfficeDTO> getCivilWorkWithOffice(@PathVariable String circleCode) {
 //        return civilWorkService.getCivilWorkWithOffice(circleCode);
 //    }
+
+//    working
+//    @PostMapping("/create/{officeGeoId}")
+//    public ResponseEntity<CivilWorkModel> createCivilWork(
+//            @PathVariable Long officeGeoId,
+//            @RequestParam("workType") String workType,
+//            @RequestParam("workName") String workName,
+//            @RequestParam("estimateNumber") String estimateNumber,
+//            @RequestParam("completionDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate completionDate,
+//            @RequestParam("file") MultipartFile file) throws IOException {
+//
+//        // ✅ Step 1: Ensure upload directory exists
+//        File directory = new File(uploadDir);
+//        if (!directory.exists() && !directory.mkdirs()) {
+//            throw new IOException("Failed to create upload directory: " + uploadDir);
+//        }
+//
+//        // ✅ Step 2: Generate unique file name to avoid conflicts
+//        String filename = System.currentTimeMillis() + "_" + file.getOriginalFilename();
+//        String filePath = uploadDir + filename;
+//
+//        // ✅ Step 3: Save file to disk
+//        file.transferTo(new File(filePath));
+//
+//        // ✅ Step 4: Save database record
+//        CivilWorkModel civilWork = new CivilWorkModel();
+//        civilWork.setWorkType(workType);
+//        civilWork.setWorkName(workName);
+//        civilWork.setEstimateNumber(estimateNumber);
+//        civilWork.setCompletionDate(completionDate);
+//        civilWork.setTaskImagePath(filePath); // full path stored in DB
+//
+//        CivilWorkModel saved = civilWorkService.createCivilWork(civilWork, officeGeoId);
+//
+//        return ResponseEntity.ok(saved);
+//    }
+
     @PostMapping("/create/{officeGeoId}")
     public ResponseEntity<CivilWorkModel> createCivilWork(
             @PathVariable Long officeGeoId,
             @RequestParam("workType") String workType,
             @RequestParam("workName") String workName,
             @RequestParam("estimateNumber") String estimateNumber,
-            @RequestParam("completionDate") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate completionDate,
+            @RequestParam("completionDate")
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate completionDate,
             @RequestParam("file") MultipartFile file) throws IOException {
 
-        // ✅ Step 1: Ensure upload directory exists
-        File directory = new File(uploadDir);
-        if (!directory.exists() && !directory.mkdirs()) {
-            throw new IOException("Failed to create upload directory: " + uploadDir);
+        // ✅ Create upload directory if not exists
+        Path uploadPath = Paths.get(uploadDir);
+
+        if (!Files.exists(uploadPath)) {
+            Files.createDirectories(uploadPath);
         }
 
-        // ✅ Step 2: Generate unique file name to avoid conflicts
-        String filename = System.currentTimeMillis() + "_" + file.getOriginalFilename();
-        String filePath = uploadDir + filename;
+        // ✅ Generate unique file name
+        String filename = System.currentTimeMillis()
+                + "_" + file.getOriginalFilename();
 
-        // ✅ Step 3: Save file to disk
-        file.transferTo(new File(filePath));
+        // ✅ Full file path
+        Path filePath = uploadPath.resolve(filename);
 
-        // ✅ Step 4: Save database record
+        // ✅ Save file
+        Files.copy(file.getInputStream(), filePath,
+                StandardCopyOption.REPLACE_EXISTING);
+
+        // ✅ Save only filename in DB
         CivilWorkModel civilWork = new CivilWorkModel();
+
         civilWork.setWorkType(workType);
         civilWork.setWorkName(workName);
         civilWork.setEstimateNumber(estimateNumber);
         civilWork.setCompletionDate(completionDate);
-        civilWork.setTaskImagePath(filePath); // full path stored in DB
 
-        CivilWorkModel saved = civilWorkService.createCivilWork(civilWork, officeGeoId);
+        // Store relative path or filename only
+        civilWork.setTaskImagePath(filename);
+
+        CivilWorkModel saved =
+                civilWorkService.createCivilWork(civilWork, officeGeoId);
 
         return ResponseEntity.ok(saved);
     }
 
+    @GetMapping("/image/{filename:.+}")
+    public ResponseEntity<Resource> getImage(
+            @PathVariable String filename) {
+
+        try {
+
+            // ✅ Build file path
+            Path filePath = Paths.get(uploadDir)
+                    .resolve(filename)
+                    .normalize();
+            System.out.println("filePath = "+filePath);
+
+            // ✅ Load resource
+            Resource resource = new UrlResource(filePath.toUri());
+
+            // ✅ Check file exists
+            if (!resource.exists() || !resource.isReadable()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            // ✅ Detect content type dynamically
+            String contentType = Files.probeContentType(filePath);
+
+            if (contentType == null) {
+                contentType = "application/octet-stream";
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(contentType))
+                    .body(resource);
+
+        } catch (Exception e) {
+
+            throw new RuntimeException("Error while reading image: "
+                    + e.getMessage());
+        }
+    }
 
     // ✅ Existing create endpoint here…
 
@@ -132,6 +219,24 @@ public class CivilWorkController {
         for (CivilWorkOfficeDTO dto : works) {
             if (dto.getTaskImagePath() != null) {
                 String filename = new File(dto.getTaskImagePath()).getName();
+//                dto.setTaskImagePath("/gis/uploads/" + filename);
+                dto.setTaskImagePath("/civilworks/image/" + filename);
+///gis/uploads/
+            }
+        }
+
+        return works.isEmpty() ? ResponseEntity.noContent().build() : ResponseEntity.ok(works);
+    }
+
+    @GetMapping("/alltasks")
+    public ResponseEntity<List<CivilWorkOfficeDTO>> getAllTask() {
+        List<CivilWorkOfficeDTO> works = civilWorkService.getCivilWorkTasks();
+
+        // convert full path to relative URL for each record
+        for (CivilWorkOfficeDTO dto : works) {
+            if (dto.getTaskImagePath() != null) {
+                String filename = new File(dto.getTaskImagePath()).getName();
+//                dto.setTaskImagePath("/gis/uploads/" + filename);
                 dto.setTaskImagePath("/civilworks/image/" + filename);
 
             }
@@ -159,27 +264,29 @@ public class CivilWorkController {
 //                .contentType(MediaType.parseMediaType(contentType)).body(resource);
 //    }
 
-    @GetMapping("/image/{filename:.+}")
-    public ResponseEntity<Resource> getImage(@PathVariable String filename) {
-        try {
-            Path path = Paths.get(uploadDir).resolve(filename).normalize();
-            Resource resource = new UrlResource(path.toUri());
 
-            if (resource.exists()) {
-                String contentType = Files.probeContentType(path);
-                if (contentType == null) contentType = "application/octet-stream";
-
-                return ResponseEntity.ok()
-                        .contentType(MediaType.parseMediaType(contentType))
-                        .header(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "*") // optional extra safety
-                        .body(resource);
-            } else {
-                return ResponseEntity.notFound().build();
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-        }
-    }
+//    Working
+//    @GetMapping("/image/{filename:.+}")
+//    public ResponseEntity<Resource> getImage(@PathVariable String filename) {
+//        try {
+//            Path path = Paths.get(uploadDir).resolve(filename).normalize();
+//            Resource resource = new UrlResource(path.toUri());
+//
+//            if (resource.exists()) {
+//                String contentType = Files.probeContentType(path);
+//                if (contentType == null) contentType = "application/octet-stream";
+//
+//                return ResponseEntity.ok()
+//                        .contentType(MediaType.parseMediaType(contentType))
+//                        .header(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "*") // optional extra safety
+//                        .body(resource);
+//            } else {
+//                return ResponseEntity.notFound().build();
+//            }
+//
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+//        }
+//    }
 }

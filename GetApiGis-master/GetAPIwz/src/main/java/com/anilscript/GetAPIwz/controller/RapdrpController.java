@@ -1,6 +1,7 @@
 package com.anilscript.GetAPIwz.controller;
 import com.anilscript.GetAPIwz.exception.InvalidInputException;
 import com.anilscript.GetAPIwz.exception.ResourceNotFoundException;
+import com.anilscript.GetAPIwz.loginModule.model.RapdrpLocationModelNew;
 import com.anilscript.GetAPIwz.loginModule.repository.UserRepository;
 import com.anilscript.GetAPIwz.model.*;
 import com.anilscript.GetAPIwz.repository.RapdrpRepository;
@@ -11,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -195,6 +197,7 @@ public class RapdrpController {
         return data;
     }
 
+
     @PostMapping("/getRapdrpPole11kvMapview")
     public Object getRapdrpPole11kvMapview(@RequestBody RapdrpLocationModel model) {
         final String methodName = "getRapdrpPole11kvMapview()";
@@ -211,6 +214,129 @@ public class RapdrpController {
         }
         return rapdrpService.getRapdrpPole11kvMapview(model);
     }
+
+    //    for tripping
+    @GetMapping("/tripping/getRapdrpDTRMapview")
+    public Object getRapdrpDTRMapView2(@RequestParam String _code_of_feeder) {
+        final String methodName = "getRapdrpDTRMapView()";
+        logger.info(methodName + " called for parameter :" + _code_of_feeder);
+
+        if (_code_of_feeder == null) {
+            throw new InvalidInputException("Given feeder code is incorrect");
+        }
+
+        RapdrpLocationModel model = new RapdrpLocationModel();
+        model.code_of_feeder = _code_of_feeder;
+        model.type_of_feeder = 1;
+        Object data = rapdrpService.getRapdrpDTRMapview(model);
+
+        if (data == null) {
+            throw new ResourceNotFoundException("No Mapview available for given parameters: " + model);
+        }
+        return data;
+    }
+
+    @GetMapping("/tripping/getRapdrpPole11kvMapview")
+    public Object getRapdrpPole11kvMapview2(@RequestParam String _code_of_feeder) {
+        final String methodName = "getRapdrpPole11kvMapview()";
+        logger.info("{} called for parameter {}", methodName, _code_of_feeder);
+
+        if (_code_of_feeder == null) {
+            throw new InvalidInputException("Given feeder code is incorrect");
+        }
+        RapdrpLocationModel model = new RapdrpLocationModel();
+        model.code_of_feeder = _code_of_feeder;
+        model.type_of_feeder = 1;
+
+        Object data = rapdrpService.getRapdrpPole11kvMapview(model);
+
+        if (data == null) {
+            throw new ResourceNotFoundException("No Mapview available for given parameters: " + model);
+        }
+        return rapdrpService.getRapdrpPole11kvMapview(model);
+    }
+
+
+    @GetMapping("/tripping/getRapdrp33kvSubstationMapview")
+    public Object getRapdrp33kvSubstationMapview2(@RequestParam String _code_of_feeder) {
+        final String methodName = "getRapdrpPole11kvMapview()";
+        logger.info("{} called for parameter {}", methodName, _code_of_feeder);
+
+        if (_code_of_feeder == null) {
+            throw new InvalidInputException("Given feeder code is incorrect");
+        }
+        RapdrpLocationModel model = new RapdrpLocationModel();
+        model.code_of_feeder = _code_of_feeder;
+        model.type_of_feeder = 1;
+        return rapdrpService.getRapdrp33kvSubstationMapview(model);
+    }
+
+    //    for tripping (multiple feeders)
+    @GetMapping("/tripping/getRapdrpDTRMapviewNew")
+    public Object getRapdrpDTRMapView3(@RequestParam List<String> feederCodes) {
+        final String methodName = "getRapdrpDTRMapView()";
+        logger.info(methodName + " called for parameter :" + feederCodes.toString());
+        System.out.println("Feeder List = "+feederCodes.toString());
+
+        if (feederCodes.size() == 0) {
+            throw new InvalidInputException("Feeders not provided");
+        }
+
+        RapdrpLocationModelNew modelNew = new RapdrpLocationModelNew();
+        modelNew.setCode_of_feeder(feederCodes);
+        Object data = rapdrpService.getRapdrpDTRMapview(modelNew);
+
+        if (data == null) {
+            throw new ResourceNotFoundException("No Mapview available for given parameters: " + feederCodes);
+        }
+        return data;
+    }
+
+    @GetMapping("/tripping/getRapdrpPole11kvMapviewNew")
+    public Object getRapdrpPole11kvMapview3(@RequestParam List<String> feederCodes) {
+        final String methodName = "getRapdrpPole11kvMapview3()";
+        logger.info("{} called for feeders {}", methodName, feederCodes);
+
+        if (feederCodes == null || feederCodes.isEmpty()) {
+            throw new InvalidInputException("Feeder codes are required");
+        }
+
+        RapdrpLocationModelNew model = new RapdrpLocationModelNew();
+        model.setCode_of_feeder(feederCodes);
+
+        Object data = rapdrpService.getRapdrpPole11kvMapview(model);
+
+        if (data == null) {
+            throw new ResourceNotFoundException(
+                    "No Mapview available for given feeders: " + feederCodes);
+        }
+        return data;
+    }
+
+    @GetMapping("/tripping/getRapdrp33kvSubstationMapviewNew")
+    public Object getSubstation33KvssMapview(
+            @RequestParam List<String> feederCodes) {
+
+        final String methodName = "getSubstation33KvssMapview()";
+        logger.info("{} called for feeders {}", methodName, feederCodes);
+
+        if (feederCodes == null || feederCodes.isEmpty()) {
+            throw new InvalidInputException("Feeder codes are required");
+        }
+
+        RapdrpLocationModelNew model = new RapdrpLocationModelNew();
+        model.setCode_of_feeder(feederCodes);
+
+        Object data = rapdrpService.getRapdrpSubstation33KvMapview(model);
+
+        if (data == null) {
+            throw new ResourceNotFoundException(
+                    "No substation data found for feeders: " + feederCodes);
+        }
+
+        return data;
+    }
+
 
     @PutMapping("/updateestimateno")
     public Object updateEstimateNo(@RequestBody UpdateEstimateModel model) {
@@ -358,30 +484,30 @@ public class RapdrpController {
     }
 
 
-    @GetMapping("/report/getdataestimateandcircle")
-    public List<SupportStructureModel> GetDataEstimateNumber(@RequestParam String estimateno,
-                                                             @RequestParam String circleId) {
-
-        List<SupportStructureModel> data = rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
-
-        if (data == null || data.isEmpty()) {
-            throw new ResourceNotFoundException("No Records found for given Estimate Number: " + estimateno);
-        }
-        return data;
-//        return rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
-    }
-
-    @GetMapping("/report/getdataestimate")
-    public List<SupportStructureModel> GetDataEstimateNumber(@RequestParam String estimateno) {
-
-        List<SupportStructureModel> data = rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno);
-
-        if (data == null || data.isEmpty()) {
-            throw new ResourceNotFoundException("No Records found for given Estimate Number: " + estimateno);
-        }
-        return data;
-//        return rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
-    }
+//    @GetMapping("/report/getdataestimateandcircle")
+//    public List<SupportStructureModel> GetDataEstimateNumber(@RequestParam String estimateno,
+//                                                             @RequestParam String circleId) {
+//
+//        List<SupportStructureModel> data = rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
+//
+//        if (data == null || data.isEmpty()) {
+//            throw new ResourceNotFoundException("No Records found for given Estimate Number: " + estimateno);
+//        }
+//        return data;
+////        return rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
+//    }
+//
+//    @GetMapping("/report/getdataestimate")
+//    public List<SupportStructureModel> GetDataEstimateNumber(@RequestParam String estimateno) {
+//
+//        List<SupportStructureModel> data = rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno);
+//
+//        if (data == null || data.isEmpty()) {
+//            throw new ResourceNotFoundException("No Records found for given Estimate Number: " + estimateno);
+//        }
+//        return data;
+////        return rapdrpService.GetDataFromCircleCodeAndEstimateNumber(estimateno, circleId);
+//    }
 
 
     @PostMapping("/feederlistpaging")
@@ -396,4 +522,13 @@ public class RapdrpController {
     return rapdrpRespository.GetFeederData(feeder_data);
   }
 
+    @PostMapping("/user/usersearchlist")
+    public List<UserBaseDetailsModel> getUserSearchList(@RequestBody UserBaseDetailsFilter filter) {
+        return this.rapdrpRespository.getUserSearchList(filter);
+    }
+
+    @PostMapping("/getRapdrp11kvHTLineMapview")
+    public Object getRapdrp11kvHTLineMapview(@RequestBody RapdrpLocationModel model) {
+        return rapdrpRespository.getRapdrp11kvHTLineMapview(model);
+    }
 }

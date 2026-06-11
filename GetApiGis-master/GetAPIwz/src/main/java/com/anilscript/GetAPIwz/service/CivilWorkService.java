@@ -88,5 +88,13 @@ public class CivilWorkService {
         return civilWorkRepository.findCivilWorkWithOfficeDetails(circleCode);
     }
 
+    public List<Object> getCivilWorks() {
+        return civilWorkRepository.findAllTasts().stream().toList();
+    }
+
+    public List<CivilWorkOfficeDTO> getCivilWorkTasks() {
+        return civilWorkRepository.findCivilWorkTasks();
+    }
+
 
 }

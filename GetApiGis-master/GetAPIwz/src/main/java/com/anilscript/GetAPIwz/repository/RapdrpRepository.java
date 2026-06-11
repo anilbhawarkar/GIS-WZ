@@ -1,5 +1,6 @@
 package com.anilscript.GetAPIwz.repository;
 
+import com.anilscript.GetAPIwz.loginModule.model.RapdrpLocationModelNew;
 import com.anilscript.GetAPIwz.model.*;
 import org.hibernate.TypeMismatchException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -209,7 +210,7 @@ public class RapdrpRepository {
         String div = model.getCode_of_division();
         String dc = model.getCode_of_distribution_center();
         String feeder_code = model.getCode_of_feeder();
-        String feeder_type = model.getType_of_feeder();
+        Integer feeder_type = model.getType_of_feeder();
 
         String sql = "select * from electric.get_dtr_11_04_kv('" + region + "','" + circle + "','" + div + "','" + dc + "','" + feeder_code + "','" + feeder_type + "')";
         System.out.println(sql);
@@ -225,7 +226,7 @@ public class RapdrpRepository {
         String div = model.getCode_of_division();
         String dc = model.getCode_of_distribution_center();
         String feeder_code = model.getCode_of_feeder();
-        String feeder_type = model.getType_of_feeder();
+        Integer feeder_type = model.getType_of_feeder();
         String Sql = " select * from electric.get_pole_11_kv('" + region + "','" + circle + "','" + div + "','" + dc + "','" + feeder_code + "'," + feeder_type.toString() + ")";
         System.out.println(Sql);
         List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
@@ -464,7 +465,7 @@ public class RapdrpRepository {
     public List<feeder_Dtr_Capacity> getDtrCapacityCount_FeederLength(RapdrpLocationModel filter) {
         List<feeder_Dtr_Capacity> dtr_capacityList = new ArrayList<>();
         try {
-            String feeder_type = filter.getType_of_feeder();
+            Integer feeder_type = filter.getType_of_feeder();
             String feeder_code = filter.getCode_of_feeder();
             List<Map<String, Object>> _dtr = jdbcTemplateObject.queryForList(" select * from electric.getdtrcapacitycount_feederlength('" +
                     feeder_code + "','" + feeder_type.toString() + "')");
@@ -486,7 +487,7 @@ public class RapdrpRepository {
     public Object getRapdrp33kvSubstationMapview(RapdrpLocationModel model) {
 
         String feeder_code = model.getCode_of_feeder();
-        String feeder_type = model.getType_of_feeder();
+        Integer feeder_type = model.getType_of_feeder();
         String Sql = "select * from electric.get_substation_33_kvss('" + feeder_code + "'," + feeder_type.toString() + ")";
         List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
         return _feeders;
@@ -494,7 +495,7 @@ public class RapdrpRepository {
 
     public Object getRapdrp132kvSubstationMapview(RapdrpLocationModel model) {
         String feeder_code = model.getCode_of_feeder();
-        String feeder_type = model.getType_of_feeder();
+        Integer feeder_type = model.getType_of_feeder();
         String Sql = " select * from electric.get_substation_132_kvss('" + feeder_code + "'," + feeder_type.toString() + ")";
         List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
         return _feeders;
@@ -506,7 +507,7 @@ public class RapdrpRepository {
         String div = model.getCode_of_division();
         String dc = model.getCode_of_distribution_center();
         String feeder_code = model.getCode_of_feeder();
-        String feeder_type = model.getType_of_feeder();
+        Integer feeder_type = model.getType_of_feeder();
         String Sql = " select * from electric.get_33kvht_electric_line('" + region + "','" + circle + "','" + div + "','" + dc + "','" + feeder_code + "'," + feeder_type.toString() + ")";
         List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
         return _feeders;
@@ -518,7 +519,7 @@ public class RapdrpRepository {
         String div = model.getCode_of_division();
         String dc = model.getCode_of_distribution_center();
         String feeder_code = model.getCode_of_feeder();
-        String feeder_type = model.getType_of_feeder();
+        Integer feeder_type = model.getType_of_feeder();
         String Sql = " select * from electric.get_pole_33_kv('" + region + "','" + circle + "','" + div + "','" + dc + "','" + feeder_code + "'," + feeder_type.toString() + ")";
         System.out.println(Sql);
         List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
@@ -531,7 +532,7 @@ public class RapdrpRepository {
         String div = model.getCode_of_division();
         String dc = model.getCode_of_distribution_center();
         String feeder_code = model.getCode_of_feeder();
-        String feeder_type = model.getType_of_feeder();
+        Integer feeder_type = model.getType_of_feeder();
         String Sql = " select * from electric.get_consumer_in_map('" + region + "','" + circle + "','" + div + "','" + dc + "','" + feeder_code + "'," + feeder_type.toString() + ")";
         List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
         return _feeders;
@@ -901,5 +902,143 @@ public class RapdrpRepository {
       return false;
     }
   }
+
+    public List<UserBaseDetailsModel> getUserSearchList(UserBaseDetailsFilter filter) {
+        List<UserBaseDetailsModel> lstUser = new ArrayList<>();
+        try {
+            Integer region = filter.getRegionid();
+            Integer circle = filter.getCircleid();
+            Integer div = filter.getDivisionid();
+            Integer subdiv = filter.getSubdivisionid();
+            String user_type = filter.getUsertype();
+            String srhTxt = filter.getSearch_text();
+            List<Map<String, Object>> _users = jdbcTemplateObject.queryForList(" select * from electric._cs_get_user_list_last_paginator(" + region.toString() + "," + circle.toString() + "," + div.toString() + "," + subdiv.toString() + ",'" + user_type + "','" + srhTxt + "')");
+            if (_users.size() > 0) {
+                for (Map row : _users) {
+                    UserBaseDetailsModel objuser = new UserBaseDetailsModel();
+                    objuser.setUsername(String.valueOf(row.get("_username")));
+                    objuser.setCircleid((Integer) row.get("_circleid"));
+                    objuser.setDivisionid((Integer) row.get("_divisionid"));
+                    objuser.setSubdivisionid((Integer) row.get("_subdivisionid"));
+                    objuser.setTownid((Integer) row.get("_town_id"));
+                    objuser.setMobile_number(String.valueOf(row.get("_mobile_number")));
+                    objuser.setFirstname(String.valueOf(row.get("first_name")));
+                    objuser.setLastname(String.valueOf(row.get("last_name")));
+                    objuser.setEmail(String.valueOf(row.get("email")));
+                    objuser.setSubdivisioncode(String.valueOf(row.get("subdivisioncode")));
+                    objuser.setCirclecode(String.valueOf(row.get("circlecode")));
+                    objuser.setDivisioncode(String.valueOf(row.get("divisioncode")));
+                    objuser.setRegionid((Integer) row.get("_regionid"));
+                    objuser.setRegioncode(String.valueOf(row.get("regioncode")));
+                    objuser.setId(String.valueOf(row.get("_id")));
+                    objuser.setEnabled((Boolean) row.get("_enabled"));
+                    objuser.setRegionname(String.valueOf(row.get("_regionname")));
+                    objuser.setCirclename(String.valueOf(row.get("_circlename")));
+                    objuser.setDivisionname(String.valueOf(row.get("_divisionname")));
+                    objuser.setSubdivisionname(String.valueOf(row.get("_subdivisionname")));
+                    lstUser.add(objuser);
+                }
+            }
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+        return lstUser;
+    }
+
+    public Object getRapdrpDTRMapview(RapdrpLocationModelNew modelNew) {
+
+        String region = Optional.ofNullable(modelNew.getCode_of_region()).orElse("");
+        String circle = Optional.ofNullable(modelNew.getCode_of_circle()).orElse("");
+        String div = Optional.ofNullable(modelNew.getCode_of_division()).orElse("");
+        String dc = Optional.ofNullable(modelNew.getCode_of_distribution_center()).orElse("");
+
+        List<String> feederCode = modelNew.getCode_of_feeder();
+
+        String feederArray = "{" + String.join(",", feederCode) + "}";
+
+        String sql = """
+                        SELECT electric.get_dtr_11_04_kv_new(
+                            ?, ?, ?, ?, ?::text[], ?
+                        )
+                      """;
+
+        return jdbcTemplateObject.queryForList(
+                sql,
+                region,
+                circle,
+                div,
+                dc,
+                feederArray,
+                1
+        );
+    }
+
+    public Object getRapdrpPole11kvMapview(RapdrpLocationModelNew model) {
+            String region = model.getCode_of_region() == null ? "" : model.getCode_of_region();
+            String circle = model.getCode_of_circle() == null ? "" : model.getCode_of_circle();
+            String division = model.getCode_of_division() == null ? "" : model.getCode_of_division();
+            String dc = model.getCode_of_distribution_center() == null ? "" : model.getCode_of_distribution_center();
+
+            List<String> feeders = model.getCode_of_feeder();
+
+            String feederArray = "{" + String.join(",", feeders) + "}";
+
+            String sql = """
+            SELECT electric.get_pole_11_kv_new(
+                ?,
+                ?,
+                ?,
+                ?,
+                ?::text[],
+                ?
+            )
+            """;
+
+            return jdbcTemplateObject.queryForList(
+                    sql,
+                    region,
+                    circle,
+                    division,
+                    dc,
+                    feederArray,
+                    1
+            );
+        }
+
+    public Object getRapdrpSubstation33KvMapview(RapdrpLocationModelNew model) {
+        List<String> feederCodes = model.getCode_of_feeder();
+
+        String feederArray = "{}";
+
+        if (feederCodes != null && !feederCodes.isEmpty()) {
+            feederArray = "{" + String.join(",", feederCodes) + "}";
+        }
+
+        String sql = """
+        SELECT electric.get_substation_33_kvss_new(
+            ?::text[]
+        )
+        """;
+
+        String result = jdbcTemplateObject.queryForObject(
+                sql,
+                String.class,
+                feederArray
+        );
+
+        return result;
+    }
+
+    public Object getRapdrp11kvHTLineMapview(RapdrpLocationModel model) {
+        String region = model.getCode_of_region();
+        String circle = model.getCode_of_circle();
+        String div = model.getCode_of_division();
+        String dc = model.getCode_of_distribution_center();
+        String feeder_code = model.getCode_of_feeder();
+        Integer feeder_type = model.getType_of_feeder();
+        String Sql = " select * from electric.get_11kvht_electric_line('" + region + "','" + circle + "','" + div + "','" + dc + "','" + feeder_code + "'," + feeder_type.toString() + ")";
+        List<Map<String, Object>> _feeders = jdbcTemplateObject.queryForList(Sql);
+        return _feeders;
+    }
 }
 

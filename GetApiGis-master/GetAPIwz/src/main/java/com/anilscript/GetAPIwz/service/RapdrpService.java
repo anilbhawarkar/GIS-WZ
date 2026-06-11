@@ -1,5 +1,6 @@
 package com.anilscript.GetAPIwz.service;
 
+import com.anilscript.GetAPIwz.loginModule.model.RapdrpLocationModelNew;
 import com.anilscript.GetAPIwz.loginModule.model.User;
 import com.anilscript.GetAPIwz.loginModule.repository.UserRepository;
 import com.anilscript.GetAPIwz.model.*;
@@ -240,5 +241,17 @@ public class RapdrpService {
 
     public List<MpSubStation> getSubStation2(RapdrpLocationModel feederSearch) {
         return rapdrpRepository.getSubStation2(feederSearch);
+    }
+
+    public Object getRapdrpDTRMapview(RapdrpLocationModelNew modelNew) {
+        return rapdrpRepository.getRapdrpDTRMapview(modelNew);
+    }
+
+    public Object getRapdrpPole11kvMapview(RapdrpLocationModelNew model) {
+        return rapdrpRepository.getRapdrpPole11kvMapview(model);
+    }
+
+    public Object getRapdrpSubstation33KvMapview(RapdrpLocationModelNew model) {
+        return rapdrpRepository.getRapdrpSubstation33KvMapview(model);
     }
 }

@@ -19,7 +19,7 @@ public class RapdrpLocationModel {
     public String code_of_distribution_center;
     public String name_of_feeder;
     public String code_of_feeder;
-    public String type_of_feeder;
+    public Integer type_of_feeder;
     public String sub_station_code;
     public String code;
     public String lt_feeder_name;

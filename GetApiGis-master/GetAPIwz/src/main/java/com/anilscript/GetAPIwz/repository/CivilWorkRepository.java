@@ -8,6 +8,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface CivilWorkRepository extends JpaRepository<CivilWorkModel, Long> {
@@ -43,6 +44,47 @@ public interface CivilWorkRepository extends JpaRepository<CivilWorkModel, Long>
 """)
 List<CivilWorkOfficeDTO> findCivilWorkWithOfficeDetails(@Param("circleCode") String circleCode);
 
+    @Query("""
+    SELECT new com.anilscript.GetAPIwz.dto.CivilWorkOfficeDTO(
+        cw.id,
+        cw.workName,
+        cw.workType,
+        cw.estimateNumber,
+        cw.completionDate,
+        cw.taskImagePath,
+        ogm.nameOfLocation,
+        ogm.circle,
+        ogm.circleCode,
+        ogm.division,
+        ogm.region,
+        ogm.lat,
+        ogm.lng
+    )
+    FROM CivilWorkModel cw
+    INNER JOIN cw.officeGeoMaster ogm
+""")
+    Optional<Object> findAllTasts();
+
+    @Query("""
+    SELECT new com.anilscript.GetAPIwz.dto.CivilWorkOfficeDTO(
+        cw.id,
+        cw.workName,
+        cw.workType,
+        cw.estimateNumber,
+        cw.completionDate,
+        cw.taskImagePath,
+        ogm.nameOfLocation,
+        ogm.circle,
+        ogm.circleCode,
+        ogm.division,
+        ogm.region,
+        ogm.lat,
+        ogm.lng
+    )
+    FROM CivilWorkModel cw
+    INNER JOIN cw.officeGeoMaster ogm
+""")
+    List<CivilWorkOfficeDTO> findCivilWorkTasks();
 
 }
 
