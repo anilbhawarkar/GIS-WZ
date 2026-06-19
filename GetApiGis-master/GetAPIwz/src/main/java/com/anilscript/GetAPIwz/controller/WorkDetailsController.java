@@ -15,7 +15,7 @@ public class WorkDetailsController {
     private WorkDetailsService workDetailsService;
 
     // ADMIN LEVEL API
-    @GetMapping("/-fetchandsaveWorkDetails")
+    @GetMapping("/fetchandsaveworkdetails")
     public String fetchAndSaveWorkDetails() {
         workDetailsService.fetchAndSaveWorkDetails();
         return "Work details saved successfully!";

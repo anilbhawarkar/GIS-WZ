@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@Table(name = "pole_data")
+@Table(name = "pole_data", schema = "electric")
 @Getter
 @Setter
 @NoArgsConstructor

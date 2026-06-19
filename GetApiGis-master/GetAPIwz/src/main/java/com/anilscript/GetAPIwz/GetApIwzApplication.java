@@ -5,9 +5,10 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "com.anilscript.GetAPIwz")
 //@EnableJpaRepositories(basePackages = "com.anilscript.GetAPIwz.repository")
 //@EntityScan(basePackages = "com.anilscript.GetAPIwz.model")
+//@SpringBootApplication(scanBasePackages = "com.anilscript.GetAPIwz")
 
 public class GetApIwzApplication {
 

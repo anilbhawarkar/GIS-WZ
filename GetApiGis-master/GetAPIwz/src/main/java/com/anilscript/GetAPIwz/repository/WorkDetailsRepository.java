@@ -28,6 +28,11 @@ public interface WorkDetailsRepository  extends JpaRepository<WorkDetails,Long> 
     @Query("SELECT w.dcCode FROM WorkDetails w WHERE w.feederId = :feederId")
     String getDcCodeFromFdrId(@Param("feederId") String feederId);
 
-//    @Query("SELECT w FROM WorkDetails w WHERE w.work_status =''")
-//    List<WorkDetails> getWorkDetailsForEmbData();
+    @Query(value = "SELECT * FROM public.work_details w WHERE w.work_status = ''", nativeQuery = true)
+    List<WorkDetails> findByWorkStatus();
+//
+//    @Query(value = "SELECT w.feeder_id AS feederId, w.circle_code AS circleCode FROM public.work_details w WHERE w.work_status = ''", nativeQuery = true)
+//    List<FeederCircleProjection> findByWorkStatus();
+
+
 }

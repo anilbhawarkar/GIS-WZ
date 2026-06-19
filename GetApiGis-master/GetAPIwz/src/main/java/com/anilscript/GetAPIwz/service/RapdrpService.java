@@ -1,11 +1,13 @@
 package com.anilscript.GetAPIwz.service;
 
+import com.anilscript.GetAPIwz.loginModule.model.RapdrpLocationModelNew;
+import com.anilscript.GetAPIwz.loginModule.model.User;
+import com.anilscript.GetAPIwz.loginModule.repository.UserRepository;
 import com.anilscript.GetAPIwz.model.*;
 import com.anilscript.GetAPIwz.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -26,6 +28,9 @@ public class RapdrpService {
 
     @Autowired
     LocationMasterRepository locationMasterRepository;
+
+    @Autowired
+    UserRepository userRepository;
 
 
 
@@ -160,6 +165,13 @@ public class RapdrpService {
 
     public LocationMaster getLocationMaster(String locationCode)
     {
+        User user = userRepository.findByUsername(locationCode).get();
+
+        System.out.println("User Present? = "+ user.toString() );
+        System.out.println("User location code ??= "+user.getLocationCode());
+        locationCode = user.getLocationCode().trim();
+        System.out.println("New Location code for search ?? = "+locationCode);
+
         boolean exists = locationMasterRepository.existsByLocationCode(locationCode);
         System.out.println("Data Status for DC = "+exists);
         if(exists) {
@@ -214,4 +226,32 @@ public class RapdrpService {
     }
 
 
+    public List<SupportStructureModel> GetDataFromCircleCodeAndEstimateNumber(String estimateno, String circleId) {
+        return rapdrpRepository.GetDataFromCircleCodeAndEstimateNumber(estimateno,circleId);
+    }
+
+    public List<SupportStructureModel> GetDataFromCircleCodeAndEstimateNumber(String estimateno) {
+        return rapdrpRepository.GetDataFromCircleCodeAndEstimateNumber(estimateno);
+    }
+
+    public List<String> getEstimateNoList(String circleId) {
+        return rapdrpRepository.getEstimateNoList(circleId);
+
+    }
+
+    public List<MpSubStation> getSubStation2(RapdrpLocationModel feederSearch) {
+        return rapdrpRepository.getSubStation2(feederSearch);
+    }
+
+    public Object getRapdrpDTRMapview(RapdrpLocationModelNew modelNew) {
+        return rapdrpRepository.getRapdrpDTRMapview(modelNew);
+    }
+
+    public Object getRapdrpPole11kvMapview(RapdrpLocationModelNew model) {
+        return rapdrpRepository.getRapdrpPole11kvMapview(model);
+    }
+
+    public Object getRapdrpSubstation33KvMapview(RapdrpLocationModelNew model) {
+        return rapdrpRepository.getRapdrpSubstation33KvMapview(model);
+    }
 }

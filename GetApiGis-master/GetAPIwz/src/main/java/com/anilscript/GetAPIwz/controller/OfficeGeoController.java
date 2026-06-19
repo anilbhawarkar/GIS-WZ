@@ -50,27 +50,10 @@ public class OfficeGeoController {
         return ResponseEntity.ok(officeList);
     }
 
-    @GetMapping("/circle")
-    public ResponseEntity<List<OfficeGeoMaster>> getOfficeByCircle(@RequestParam String circle)
-    {
-        final String methodName = "getOfficeByCircle()";
-        logger.info(methodName + "called for circle: "+circle);
 
-        //input valiation
-        if(circle == null || circle.trim().isEmpty())
-        {
-            throw new InvalidInputException("circle can not be empty");
-        }
 
-        List<OfficeGeoMaster> officeList = officeGeoService.getOfficeByCircleCode(circle);
-        System.out.println("list size"+officeList.size());
 
-        if(officeList == null || officeList.isEmpty())
-        {
-            throw new ResourceNotFoundException("No Offices found for the circle :"+circle);
-        }
-        return ResponseEntity.ok(officeList);
-    }
+
     // GET office by ID
     @GetMapping("/{id}")
     public ResponseEntity<OfficeGeoMaster> getOfficeById(@PathVariable Long id)
@@ -97,17 +80,7 @@ public class OfficeGeoController {
         return ResponseEntity.status(HttpStatus.CREATED).body(officeGeoService.createOffice(office));
     }
 
-//    // POST create with image
-//    @PostMapping("/with-image")
-//    public ResponseEntity<OfficeGeoMaster> createOfficeWithImage(
-//            @RequestPart("office") OfficeGeoMaster office,
-//            @RequestPart("image") MultipartFile image) throws IOException
-//    {
-//        final String methodName = "createOfficeWithImage()";
-//        logger.info(methodName+"called");
-//        office.setBuildingImage(image.getBytes());
-//        return ResponseEntity.status(HttpStatus.CREATED).body(officeGeoService.createOffice(office));
-//    }
+
 @PostMapping("/with-image")
 public ResponseEntity<OfficeGeoMaster> createOfficeWithImage(
         @RequestPart("office") OfficeGeoMaster office,
@@ -146,18 +119,6 @@ public ResponseEntity<OfficeGeoMaster> createOfficeWithImage(
         return ResponseEntity.noContent().build();
     }
 
-//    // GET office image
-//    @GetMapping("/{id}/image")
-//    public ResponseEntity<byte[]> getOfficeImage(@PathVariable Long id)
-//    {
-//        final String methodName = "getOfficeImage()";
-//        logger.info(methodName+"called for id: "+id);
-//        return officeGeoService.getOfficeById(id)
-//                .map(office -> ResponseEntity.ok()
-//                        .header("Content-Type", "image/jpeg")
-//                        .body(office.getBuildingImagePath())
-//                .orElse(ResponseEntity.notFound().build());
-//    }
 
     @GetMapping("/{id}/image")
     public ResponseEntity<byte[]> getOfficeImage(@PathVariable Long id) {
@@ -199,4 +160,13 @@ public ResponseEntity<OfficeGeoMaster> createOfficeWithImage(
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @GetMapping("/circle/{circleCode}")
+    public ResponseEntity<List<OfficeGeoMaster>> getOfficesByCircleCode(@PathVariable String circleCode) {
+        List<OfficeGeoMaster> offices = officeGeoService.getOfficeByCircleCode(circleCode);
+        return ResponseEntity.ok(offices);
+    }
+
+
+
 }

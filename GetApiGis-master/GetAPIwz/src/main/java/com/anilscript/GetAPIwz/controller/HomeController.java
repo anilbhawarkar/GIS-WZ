@@ -26,7 +26,6 @@ public class HomeController {
         return "index.html";
     }
 
-//    private static final Logger logger = LoggerFactory.getLogger(RapdrpController.class);
 
     private static final Logger logger = LoggerFactory.getLogger(HomeController.class);
 
