@@ -1,0 +1,37 @@
+2026-06-15T16:59:57.727+05:30  INFO 22716 --- [GetAPIwz] [main] c.a.GetAPIwz.GetApIwzApplicationTests    : Starting GetApIwzApplicationTests using Java 22.0.1 with PID 22716 (started by MPPKVVCL in C:\Users\MPPKVVCL\GIS-WZ\GetApiGis-master\GetAPIwz)
+2026-06-15T16:59:57.727+05:30 DEBUG 22716 --- [GetAPIwz] [main] c.a.GetAPIwz.GetApIwzApplicationTests    : Running with Spring Boot v3.4.2, Spring v6.2.2
+2026-06-15T16:59:57.727+05:30  INFO 22716 --- [GetAPIwz] [main] c.a.GetAPIwz.GetApIwzApplicationTests    : No active profile set, falling back to 1 default profile: "default"
+2026-06-15T16:59:58.490+05:30  INFO 22716 --- [GetAPIwz] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-06-15T16:59:58.684+05:30  INFO 22716 --- [GetAPIwz] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 188 ms. Found 13 JPA repository interfaces.
+2026-06-15T16:59:59.371+05:30  INFO 22716 --- [GetAPIwz] [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-06-15T16:59:59.471+05:30  INFO 22716 --- [GetAPIwz] [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-06-15T16:59:59.482+05:30  INFO 22716 --- [GetAPIwz] [main] o.h.spatial.integration.SpatialService   : HHH80000001: hibernate-spatial integration enabled : true
+2026-06-15T16:59:59.545+05:30  INFO 22716 --- [GetAPIwz] [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-06-15T16:59:59.772+05:30  INFO 22716 --- [GetAPIwz] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-06-15T17:00:00.193+05:30  INFO 22716 --- [GetAPIwz] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@144ee8a7
+2026-06-15T17:00:00.193+05:30  INFO 22716 --- [GetAPIwz] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-06-15T17:00:00.246+05:30  WARN 22716 --- [GetAPIwz] [main] org.hibernate.orm.deprecation            : HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-06-15T17:00:00.283+05:30  INFO 22716 --- [GetAPIwz] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.3
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-06-15T17:00:00.310+05:30  INFO 22716 --- [GetAPIwz] [main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-06-15T17:00:00.888+05:30  INFO 22716 --- [GetAPIwz] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-06-15T17:00:00.927+05:30  INFO 22716 --- [GetAPIwz] [main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-06-15T17:00:01.363+05:30  WARN 22716 --- [GetAPIwz] [main] org.hibernate.mapping.RootClass          : HHH000038: Composite-id class does not override equals(): com.anilscript.GetAPIwz.model.MpSubStation
+2026-06-15T17:00:01.363+05:30  WARN 22716 --- [GetAPIwz] [main] org.hibernate.mapping.RootClass          : HHH000039: Composite-id class does not override hashCode(): com.anilscript.GetAPIwz.model.MpSubStation
+2026-06-15T17:00:01.395+05:30  INFO 22716 --- [GetAPIwz] [main] org.hibernate.spatial                    : HHH80000004: hibernate-spatial adding function contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-06-15T17:00:02.248+05:30  INFO 22716 --- [GetAPIwz] [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-06-15T17:00:02.549+05:30  INFO 22716 --- [GetAPIwz] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-06-15T17:00:03.098+05:30  INFO 22716 --- [GetAPIwz] [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-06-15T17:00:04.360+05:30  WARN 22716 --- [GetAPIwz] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-06-15T17:00:04.391+05:30  INFO 22716 --- [GetAPIwz] [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name customUserDetailsService
+2026-06-15T17:00:04.614+05:30  INFO 22716 --- [GetAPIwz] [main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-06-15T17:00:05.292+05:30  INFO 22716 --- [GetAPIwz] [main] c.a.GetAPIwz.GetApIwzApplicationTests    : Started GetApIwzApplicationTests in 7.916 seconds (process running for 8.81)
+2026-06-15T17:00:07.847+05:30  INFO 22716 --- [GetAPIwz] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-06-15T17:00:07.847+05:30  INFO 22716 --- [GetAPIwz] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-06-15T17:00:07.847+05:30  INFO 22716 --- [GetAPIwz] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
