@@ -37,7 +37,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/auth/**","/civilworks/image/**","/report/**", "/uploads/**", "/tripping/**").permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
@@ -46,3 +46,5 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
+//.requestMatchers("/auth/**","/civilwork/image/**", "/uploads/**").permitAll()

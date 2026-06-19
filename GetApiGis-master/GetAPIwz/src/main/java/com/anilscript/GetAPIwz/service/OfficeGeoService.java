@@ -1,7 +1,7 @@
 package com.anilscript.GetAPIwz.service;
 
 import com.anilscript.GetAPIwz.model.OfficeGeoMaster;
-import com.anilscript.GetAPIwz.repository.OfficeGeoRepository;
+import com.anilscript.GetAPIwz.repository.OfficeGeoMasterRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,33 +12,33 @@ import java.util.Optional;
 public class OfficeGeoService {
 
     @Autowired
-    OfficeGeoRepository officeGeoRepository;
+    OfficeGeoMasterRepository officeGeoMasterRepository;
 
-    public OfficeGeoService(OfficeGeoRepository officeGeoRepository) {
-        this.officeGeoRepository = officeGeoRepository;
+    public OfficeGeoService(OfficeGeoMasterRepository officeGeoMasterRepository) {
+        this.officeGeoMasterRepository = officeGeoMasterRepository;
     }
 
     public List<OfficeGeoMaster> getAllOffices() {
-        return officeGeoRepository.findAll();
+        return officeGeoMasterRepository.findAll();
     }
 
 
     public Optional<OfficeGeoMaster> getOfficeById(Long id) {
-        return officeGeoRepository.findById(id);
+        return officeGeoMasterRepository.findById(id);
     }
 
 //
 //    public OfficeGeoMaster createOffice(OfficeGeoMaster officeGeoMaster) {
-//        return officeGeoRepository.save(officeGeoMaster);
+//        return officeGeoMasterRepository.save(officeGeoMaster);
 //    }
         public OfficeGeoMaster createOffice(OfficeGeoMaster officeGeoMaster) {
-            return officeGeoRepository.save(officeGeoMaster);
+            return officeGeoMasterRepository.save(officeGeoMaster);
         }
 
 
 
     public OfficeGeoMaster updateOffice(Long id, OfficeGeoMaster officeGeoMaster) {
-        return officeGeoRepository.findById(id).map(existing -> {
+        return officeGeoMasterRepository.findById(id).map(existing -> {
             // Copy fields manually or use BeanUtils
             existing.setSwlocid(officeGeoMaster.getSwlocid());
             existing.setLoctype(officeGeoMaster.getLoctype());
@@ -66,19 +66,19 @@ public class OfficeGeoService {
             existing.setBuildingImagePath(officeGeoMaster.getBuildingImagePath());
             existing.setProjectNumber(officeGeoMaster.getProjectNumber());
             existing.setWorkType(officeGeoMaster.getWorkType());
-            return officeGeoRepository.save(existing);
+            return officeGeoMasterRepository.save(existing);
         }).orElseThrow(() -> new RuntimeException("Office not found with id " + id));
     }
 
 
     public void deleteOffice(Long id) {
-        if (!officeGeoRepository.existsById(id)) {
+        if (!officeGeoMasterRepository.existsById(id)) {
             throw new RuntimeException("Office not found with id " + id);
         }
-        officeGeoRepository.deleteById(id);
+        officeGeoMasterRepository.deleteById(id);
     }
 
-    public List<OfficeGeoMaster> getOfficeByCircleCode(String circle) {
-        return officeGeoRepository.findByCircle(circle);
+    public List<OfficeGeoMaster> getOfficeByCircleCode(String circleCode) {
+        return officeGeoMasterRepository.findAllByCircleCode(circleCode);
     }
 }

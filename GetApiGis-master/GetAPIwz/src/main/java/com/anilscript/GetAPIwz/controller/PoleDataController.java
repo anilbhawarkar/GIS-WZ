@@ -30,7 +30,7 @@ public class PoleDataController {
     }
 
 // ADMIN LEVEL API
-    @PostMapping("/-fetchEmbDataForAllFdr")
+    @GetMapping("/fetchEmbDataForAllFdr")
     public String fetchAndSaveDataForAllFdr() // String fdr_id, String username ,String password
     {
 
@@ -50,13 +50,4 @@ public class PoleDataController {
         return poleDataService.getEmbDataFromDc(model);
     }
 
-//    @PostMapping("/getembdatadc")
-//    public List<PoleData> getEmbDataDc(@RequestBody RapdrpLocationModel model){
-//
-//        return poleDataService.getEmbDataDc(model);
-//    }
-//    @GetMapping("/all")
-//    public List<PoleData> getAllData() {
-//        return poleDataService.getAllPoleData();
-//    }
 }

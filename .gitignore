@@ -1,0 +1,5 @@
+keycloak-26.6.3/
+*.zip
+logs/
+*.log
+*.gz

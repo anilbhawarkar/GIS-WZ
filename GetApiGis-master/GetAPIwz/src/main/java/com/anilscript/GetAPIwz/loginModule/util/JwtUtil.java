@@ -1,5 +1,6 @@
 package com.anilscript.GetAPIwz.loginModule.util;
 
+import com.anilscript.GetAPIwz.loginModule.model.User;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -28,17 +29,17 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 //    new
-    public String generateToken(UserDetails userDetails, String role, String accessLevel) {
+    public String generateToken(User user, String role, String accessLevel) {
         Map<String, Object> claims = new HashMap<>();
-        claims.put("role", role);
-        claims.put("accessLevel", accessLevel);
-        return createToken(claims, userDetails.getUsername());
+        claims.put("role", role.trim());
+        claims.put("accessLevel", accessLevel.trim());
+        return createToken(claims, user.getLocationCode());
     }
 
     private String createToken(Map<String, Object> claims, String subject) {
         return Jwts.builder()
                 .setClaims(claims)
-                .setSubject(subject)
+                .setSubject(subject.trim())
                 .setIssuedAt(new Date(System.currentTimeMillis()))
                 .setExpiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 10)) // 10 hours
                 .signWith(SignatureAlgorithm.HS256, getSignKey())
